@@ -729,7 +729,7 @@ img { -webkit-user-drag: none; user-select: none; }
   position: absolute; inset: 0; border-radius: 50%; background: #FFFFFF;
   box-shadow: 0 24px 64px rgba(4, 31, 63, 0.25); transform-origin: center;
 }
-.landing__mark .slot { position: absolute; inset: 70px; width: auto; height: auto; }
+.landing__mark .slot { position: absolute; inset: 0; width: auto; height: auto; }
 .landing__ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--orange); opacity: 0; }
 .landing__ring--late { border-color: var(--blue); }
 @keyframes landing-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }

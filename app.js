@@ -110,7 +110,7 @@
   // ---------- 65 edition: landing logo ----------
   // Hero: big, centred, pulsing. Badge: small, above "Our pillars". Off: gone.
   const landing = $('#landing'), landingLogo = $('#landingLogo');
-  const BADGE = { x: 64, y: 56, size: 150 };
+  const BADGE = { x: 64, y: 40, size: 200 };
   function renderLanding() {
     if (HOME !== 'landing') return;
     landing.hidden = false;

@@ -24,7 +24,7 @@ Plain HTML/CSS/JS with no build step. It is built from the Claude Design files "
 
 ## 65th-anniversary edition
 
-`index.html?v=65` opens on Our pillars, blurred, with the 65 years logo (`assets/logo-65.webp`) pulsing in the middle. A touch anywhere clears the blur and the logo shrinks to a badge above "Our pillars" (it stays there while that screen shows). Home is skipped: a visit that ends, or the Home button, returns to the blurred landing. Without `?v=65` the kiosk is unchanged. The logo was upscaled from a 116 px file, so swap in a larger one (same name, transparent background) for a sharper result.
+`index.html?v=65` opens on Our pillars, blurred, with the 65 years logo (`assets/logo-65.webp`) pulsing in the middle. A touch anywhere clears the blur and the logo shrinks to a badge above "Our pillars" (it stays there while that screen shows). Home is skipped: a visit that ends, or the Home button, returns to the blurred landing. Without `?v=65` the kiosk is unchanged. The logo is the full 65 years + Ayala Foundation lockup, cropped to its artwork on a transparent square (1200 px); replace `assets/logo-65.webp` to change it.
 
 ## Pillars and programs
 
