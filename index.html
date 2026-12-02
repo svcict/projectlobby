@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="redirect.js?v=ce224bf439"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=145ec73127">
+<link rel="stylesheet" href="styles.css?v=f22821d5b7">
 </head>
 <body>
 <!-- One motif from the 65 logo per pillar (cut from the logo by tools/split-motifs-65.py): dots = Community Development, arcs = Arts and Culture, compass star = Leadership Development, triangles = Education, bars = Corporate Citizenship and Volunteerism. -->
@@ -39,6 +39,8 @@
         <div class="hero-layer" data-hero="bigbets"><div class="slot" data-src="assets/bigbets-card.jpg" data-ph="Education hero photo"></div></div>
         <div class="hero-layer" data-hero="community"><div class="slot" data-src="assets/community-card.jpg" data-ph="Community Development hero photo"></div></div>
       </div>
+      <!-- The pillar's own motif from the 65 logo (dots, arcs, compass star, triangles), sitting on the rule under the photo. -->
+      <span class="panel__motif" data-for-prog="community" aria-hidden="true"><img src="assets/motif-dots.webp" alt="" draggable="false"></span><span class="panel__motif" data-for-prog="arts" aria-hidden="true"><img src="assets/motif-arcs.webp" alt="" draggable="false"></span><span class="panel__motif" data-for-prog="leadership" aria-hidden="true"><img src="assets/motif-star.webp" alt="" draggable="false"></span><span class="panel__motif" data-for-prog="bigbets" aria-hidden="true"><img src="assets/motif-tri.webp" alt="" draggable="false"></span>
       <div class="panel__text">
         <div class="eyebrow" data-pg="tag"></div>
         <h1 class="program-title" data-pg="title"></h1>
@@ -162,10 +164,10 @@
         <p class="programs__intro" data-t="pillarsIntro"></p>
       </div>
       <div class="track" id="track">
-        <div class="card" data-card="0"><div class="card__face"><span class="card__emblem" aria-hidden="true"><img src="assets/motif-dots.webp" alt="" draggable="false"></span><div class="slot" data-src="assets/community-card.jpg" data-ph="Community Development image"></div></div></div>
-        <div class="card" data-card="1"><div class="card__face"><span class="card__emblem" aria-hidden="true"><img src="assets/motif-arcs.webp" alt="" draggable="false"></span><div class="slot" data-src="assets/arts-card.jpg" data-ph="Arts and Culture image"></div></div></div>
-        <div class="card" data-card="2"><div class="card__face"><span class="card__emblem" aria-hidden="true"><img src="assets/motif-star.webp" alt="" draggable="false"></span><div class="slot" data-src="assets/leadership-card.jpg" data-ph="Leadership Development image"></div></div></div>
-        <div class="card" data-card="3"><div class="card__face"><span class="card__emblem" aria-hidden="true"><img src="assets/motif-tri.webp" alt="" draggable="false"></span><div class="slot" data-src="assets/bigbets-card.jpg" data-ph="Education image"></div></div></div>
+        <div class="card" data-card="0"><div class="card__face"><div class="slot" data-src="assets/community-card.jpg" data-ph="Community Development image"></div></div></div>
+        <div class="card" data-card="1"><div class="card__face"><div class="slot" data-src="assets/arts-card.jpg" data-ph="Arts and Culture image"></div></div></div>
+        <div class="card" data-card="2"><div class="card__face"><div class="slot" data-src="assets/leadership-card.jpg" data-ph="Leadership Development image"></div></div></div>
+        <div class="card" data-card="3"><div class="card__face"><div class="slot" data-src="assets/bigbets-card.jpg" data-ph="Education image"></div></div></div>
         <button class="u arrow arrow--prev" data-action="prev" aria-label="Previous pillar"><span data-icon="back-blue-32"></span></button>
         <button class="u arrow arrow--next" data-action="next" aria-label="Next pillar"><span data-icon="chevron-blue-32"></span></button>
       </div>
@@ -184,7 +186,6 @@
       </div>
       <!-- Corporate Citizenship and Volunteerism supports every pillar, so it sits under them rather than in the row. -->
       <button class="u press support" data-action="open-project" data-project="ccv">
-        <span class="support__emblem" aria-hidden="true"><img src="assets/motif-bars.webp" alt="" draggable="false"></span>
         <span class="support__label" data-t="supportedBy"></span>
         <span class="support__text"><span class="support__name" data-t="ccvName"></span><span class="support__line" data-t="ccvLine"></span></span>
         <span class="support__go" data-icon="chevron-blue-32"></span>
