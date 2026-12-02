@@ -121,6 +121,8 @@
     landingLogo.style.transform = mode === 'hero'
       ? `translate(${(W - 560) / 2}px, ${(H - 550) / 2 - 60}px)`
       : `translate(${BADGE.x}px, ${BADGE.y}px) scale(${BADGE.size / 560})`;
+    // First paint: put the logo in place without sliding in from the corner.
+    if (!landing.dataset.placed) { landingLogo.style.transition = 'none'; landing.dataset.placed = '1'; requestAnimationFrame(() => requestAnimationFrame(() => { landingLogo.style.transition = ''; })); }
     landing.dataset.mode = mode;
     stage.classList.toggle('is-landing', mode === 'hero');
     landingLogo.setAttribute('aria-hidden', String(mode === 'off'));

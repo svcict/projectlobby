@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="redirect.js?v=ce224bf439"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6767303bd7">
+<link rel="stylesheet" href="styles.css?v=2915405b95">
 </head>
 <body>
 <div class="viewport">
@@ -204,7 +204,13 @@
         <g class="landing__shape landing__shape--o" style="--i:4"><rect x="100" y="140" width="60" height="280" rx="4"/><rect x="200" y="140" width="60" height="280" rx="4"/><rect x="300" y="140" width="60" height="280" rx="4"/><rect x="400" y="140" width="60" height="280" rx="4"/></g>
       </svg>
       <svg class="landing__hint" viewBox="0 0 900 900" aria-hidden="true"><defs><path id="hintArc" d="M 40 450 A 410 410 0 0 0 860 450"/></defs><text><textPath href="#hintArc" startOffset="50%" text-anchor="middle">TAP TO EXPLORE</textPath></text></svg>
-      <div class="landing__mark"><div class="slot slot--contain" data-src="assets/logo-65-lockup.webp" data-ph="Ayala Foundation 65 years logo"></div></div>
+      <div class="landing__mark">
+        <!-- The logo in three layers (cut by tools/split-logo-65.py) so it can build in. -->
+        <img class="landing__piece landing__piece--blue" src="assets/logo-65-blue.webp" alt="" draggable="false">
+        <img class="landing__piece landing__piece--top" src="assets/logo-65-top.webp" alt="" draggable="false">
+        <img class="landing__piece landing__piece--bottom" src="assets/logo-65-bottom.webp" alt="" draggable="false">
+        <span class="landing__shine"></span>
+      </div>
     </div>
   </div>
 
@@ -232,7 +238,7 @@
 <script src="copy.js?v=5444ad1a98"></script>
 <script src="programs.js?v=6e9cd8bb5f"></script>
 <script src="project-view.js?v=e59e9c0843"></script>
-<script src="app.js?v=6333f645a4"></script>
+<script src="app.js?v=b7f9a97e0f"></script>
 <script src="kiosk.js?v=e1b057246b"></script>
 </body>
 </html>
