@@ -23,9 +23,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="redirect.js?v=ce224bf439"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5b9d38ee06">
+<link rel="stylesheet" href="styles.css?v=2be080d21a">
 </head>
 <body>
+<!-- The logo's five motifs, one per pillar: dots = Community Development, arcs = Arts and Culture, compass star = Leadership Development, triangles = Education, bars = Corporate Citizenship and Volunteerism. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="shape-dots" viewBox="0 0 560 560" fill="currentColor"><circle cx="130" cy="130" r="50"/><circle cx="280" cy="130" r="50"/><circle cx="430" cy="130" r="50"/><circle cx="130" cy="280" r="50"/><circle cx="280" cy="280" r="50"/><circle cx="430" cy="280" r="50"/><circle cx="130" cy="430" r="50"/><circle cx="280" cy="430" r="50"/><circle cx="430" cy="430" r="50"/></symbol>
+  <symbol id="shape-arcs" viewBox="0 0 560 560" fill="none" stroke="currentColor" stroke-width="24"><path d="M130 320A110 110 0 0 1 240 430"/><path d="M130 260A170 170 0 0 1 300 430"/><path d="M130 200A230 230 0 0 1 360 430"/><path d="M130 140A290 290 0 0 1 420 430"/></symbol>
+  <symbol id="shape-star" viewBox="0 0 560 560" fill="currentColor"><path d="M280 40Q292 268 520 280Q292 292 280 520Q268 292 40 280Q268 268 280 40Z"/><path d="M280 40Q292 268 520 280Q292 292 280 520Q268 292 40 280Q268 268 280 40Z" transform="rotate(45 280 280) translate(84 84) scale(.7)"/></symbol>
+  <symbol id="shape-tri" viewBox="0 0 560 560" fill="currentColor"><path d="M95 95h130v130z"/><path d="M225 95h130v130z"/><path d="M355 95h130v130z"/><path d="M225 225h130v130z"/><path d="M355 225h130v130z"/><path d="M355 355h130v130z"/><path d="M95 225v130h130z"/><path d="M225 355v130h130z"/></symbol>
+  <symbol id="shape-bars" viewBox="0 0 560 560" fill="currentColor"><rect x="100" y="140" width="60" height="280" rx="4"/><rect x="200" y="140" width="60" height="280" rx="4"/><rect x="300" y="140" width="60" height="280" rx="4"/><rect x="400" y="140" width="60" height="280" rx="4"/></symbol>
+</svg>
 <div class="viewport">
 <div class="stage" id="stage">
 
@@ -161,10 +169,10 @@
         <p class="programs__intro" data-t="pillarsIntro"></p>
       </div>
       <div class="track" id="track">
-        <div class="card" data-card="0"><div class="card__face"><div class="slot" data-src="assets/community-card.jpg" data-ph="Community Development image"></div></div></div>
-        <div class="card" data-card="1"><div class="card__face"><div class="slot" data-src="assets/arts-card.jpg" data-ph="Arts and Culture image"></div></div></div>
-        <div class="card" data-card="2"><div class="card__face"><div class="slot" data-src="assets/leadership-card.jpg" data-ph="Leadership Development image"></div></div></div>
-        <div class="card" data-card="3"><div class="card__face"><div class="slot" data-src="assets/bigbets-card.jpg" data-ph="Education image"></div></div></div>
+        <div class="card" data-card="0"><div class="card__face"><span class="card__emblem shape--o" aria-hidden="true"><svg viewBox="0 0 560 560"><use href="#shape-dots"/></svg></span><div class="slot" data-src="assets/community-card.jpg" data-ph="Community Development image"></div></div></div>
+        <div class="card" data-card="1"><div class="card__face"><span class="card__emblem shape--o" aria-hidden="true"><svg viewBox="0 0 560 560"><use href="#shape-arcs"/></svg></span><div class="slot" data-src="assets/arts-card.jpg" data-ph="Arts and Culture image"></div></div></div>
+        <div class="card" data-card="2"><div class="card__face"><span class="card__emblem shape--b" aria-hidden="true"><svg viewBox="0 0 560 560"><use href="#shape-star"/></svg></span><div class="slot" data-src="assets/leadership-card.jpg" data-ph="Leadership Development image"></div></div></div>
+        <div class="card" data-card="3"><div class="card__face"><span class="card__emblem shape--o" aria-hidden="true"><svg viewBox="0 0 560 560"><use href="#shape-tri"/></svg></span><div class="slot" data-src="assets/bigbets-card.jpg" data-ph="Education image"></div></div></div>
         <button class="u arrow arrow--prev" data-action="prev" aria-label="Previous pillar"><span data-icon="back-blue-32"></span></button>
         <button class="u arrow arrow--next" data-action="next" aria-label="Next pillar"><span data-icon="chevron-blue-32"></span></button>
       </div>
@@ -183,6 +191,7 @@
       </div>
       <!-- Corporate Citizenship and Volunteerism supports every pillar, so it sits under them rather than in the row. -->
       <button class="u press support" data-action="open-project" data-project="ccv">
+        <span class="support__emblem shape--o" aria-hidden="true"><svg viewBox="0 0 560 560"><use href="#shape-bars"/></svg></span>
         <span class="support__label" data-t="supportedBy"></span>
         <span class="support__text"><span class="support__name" data-t="ccvName"></span><span class="support__line" data-t="ccvLine"></span></span>
         <span class="support__go" data-icon="chevron-blue-32"></span>
@@ -238,7 +247,7 @@
 <script src="copy.js?v=5444ad1a98"></script>
 <script src="programs.js?v=6e9cd8bb5f"></script>
 <script src="project-view.js?v=e59e9c0843"></script>
-<script src="app.js?v=0f60b13fcb"></script>
+<script src="app.js?v=78ddc83c4c"></script>
 <script src="kiosk.js?v=e1b057246b"></script>
 </body>
 </html>

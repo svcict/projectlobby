@@ -129,6 +129,22 @@
     landingLogo.setAttribute('aria-hidden', String(mode === 'off'));
   }
 
+  // ---------- Pillar motifs: a touch on a card blooms its shape ----------
+  // The logo's five motifs, one per pillar (also drawn on the cards in index.html).
+  const SHAPE_OF = { community: ['dots', 'o'], arts: ['arcs', 'o'], leadership: ['star', 'b'], bigbets: ['tri', 'o'], ccv: ['bars', 'o'] };
+  function burst(pillar, clientX, clientY) {
+    const sh = SHAPE_OF[pillar];
+    if (!sh || reducedMotion()) return;
+    const r = stage.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = `tap-burst shape--${sh[1]}`;
+    el.style.left = `${(clientX - r.left) / state.scale}px`;
+    el.style.top = `${(clientY - r.top) / state.scale}px`;
+    el.innerHTML = `<svg viewBox="0 0 560 560"><use href="#shape-${sh[0]}"/></svg>`;
+    el.addEventListener('animationend', () => el.remove());
+    stage.appendChild(el);
+  }
+
   // ---------- Rendering ----------
 
   function render() {
@@ -453,6 +469,9 @@
     const tab = e.target.closest('[data-pj-tab]');
     if (tab) { setState({ projTab: +tab.dataset.pjTab }); return; }
     const el = e.target.closest('[data-action]');
+    // Learn more blooms the pillar's motif; the supporting card blooms its bars.
+    if (el && el.dataset.action === 'explore') burst(PROGRAM_PAGES[state.idx], e.clientX, e.clientY);
+    if (el && el.dataset.project === 'ccv') burst('ccv', e.clientX, e.clientY);
     if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el);
   });
 
@@ -507,7 +526,7 @@
       if (e.type === 'pointercancel') return;
       const hit = document.elementFromPoint(e.clientX, e.clientY);
       const card = hit && hit.closest('[data-card]');
-      if (card) go(+card.dataset.card);
+      if (card) { burst(PROGRAM_PAGES[+card.dataset.card], e.clientX, e.clientY); go(+card.dataset.card); }
       return;
     }
     const dx = state.dragX;
