@@ -57,6 +57,10 @@ git config core.hooksPath .githooks
 
 `node tools/check.js` opens the whole site in a real browser and checks it: the stamps, program content (one home figure per pillar, missing photos, repeated or empty text), every pillar and every program tab on the kiosk (fit, errors, failed downloads), the phone page at 320, 390 and 768px wide (every screen and tab, sideways scrolling, tap targets, the back arrow), the offline start, the idle reload rules, and unused photos. FAIL means fix before publishing; WARN means look at it. It needs Playwright (`npm i -D playwright`, then `npx playwright install chromium`).
 
+## Phone page: 65th-anniversary view
+
+`mobile.html` follows the same design: Home is the pulsing 65 logo (building in, swelling, with the logo's motifs spreading behind it and a light sweep) over the pillar photos, blurred and drifting; a tap anywhere opens Our pillars. The small 65 badge above "Our pillars" goes back to the pulse. Each pillar page, and the Corporate Citizenship and Volunteerism page, carries its logo motif on the orange rule under the photo. It fits phones, small phones, landscape phones and tablets without sideways scrolling. (`?v=classic` only applies to the lobby page.)
+
 ## Touch taps
 
 A fingertip rarely stays perfectly still. A touch that lifts within `TAP_SLOP` (28 design px, in `app.js`) of where it landed counts as a tap, and the pillar cards use the card that was pressed, not whatever is under the finger when it lifts. Fixed controls and the landing screen have `touch-action: none`, so a drifting finger is not taken for a scroll that cancels the tap. Swiping the cards still works.

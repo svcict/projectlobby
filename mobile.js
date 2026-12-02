@@ -139,8 +139,10 @@
     projectKey = key;
     const c = PV.content(p) || {};
     const progName = { arts: t.p0, leadership: t.p1, bigbets: t.p2, community: t.p3, support: t.pSupport }[p.pillar] || '';
+    // Corporate Citizenship and Volunteerism carries its motif (bars) like the pillar pages.
+    const motif = p.pillar === 'support' ? '<span class="m-motif" aria-hidden="true"><img src="assets/motif-bars.webp" alt="" draggable="false"></span>' : '';
     $('#pjIntro').innerHTML =
-      `<div class="m-eyebrow">${PV.esc(progName)}</div>
+      `${motif}<div class="m-eyebrow">${PV.esc(progName)}</div>
       <h1 class="m-title m-title--project">${PV.esc(p.title)}</h1>
       ${c.lead ? `<p class="m-band__lead">${PV.esc(c.lead)}</p>` : ''}`;
     $('#pjBody').innerHTML = PV.body(c.body, 'm-text');

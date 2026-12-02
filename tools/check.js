@@ -200,7 +200,7 @@ const server = http.createServer((req, res) => {
     // Back arrow
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const p = await ctx.newPage(); await p.goto(`${base}/mobile.html`); await p.waitForTimeout(500);
-    await p.click('.m-cta'); await p.waitForTimeout(250); await p.click('a[href="#leadership"]'); await p.waitForTimeout(250); await p.click('#projectList a'); await p.waitForTimeout(300);
+    await p.click('.m-slides'); await p.waitForTimeout(250); await p.click('a[href="#leadership"]'); await p.waitForTimeout(250); await p.click('#projectList a'); await p.waitForTimeout(300);
     const len = await p.evaluate(() => history.length);
     const seen = [];
     for (let i = 0; i < 3; i++) { await p.click('#back'); await p.waitForTimeout(300); seen.push(await p.evaluate(() => location.hash || '(home)')); }

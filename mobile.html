@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Ayala Foundation logo beside a photo of two Iraya Mangyan weavers">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="mobile.css?v=8aa5cb5476">
+<link rel="stylesheet" href="mobile.css?v=b8054b8733">
 </head>
 <body>
 <div class="page">
@@ -37,7 +37,6 @@
 
   <!-- Home -->
   <section class="view view--home" data-view="home" hidden>
-    <div class="m-logo"><h1 class="sr-only">Ayala Foundation</h1><div class="slot slot--contain" data-src="assets/logo.webp" data-ph="Ayala Foundation logo"></div></div>
     <a class="m-slides" href="#pillars">
       <div class="m-slide"><div class="slot" data-priority data-src="assets/m/community-card.webp" data-ph="Community Development photo"></div></div>
       <div class="m-slide"><div class="slot" data-defer data-src="assets/m/arts-card.webp" data-ph="Arts and Culture photo"></div></div>
@@ -52,15 +51,21 @@
         <div class="m-dots"><div class="m-dot"></div><div class="m-dot"></div><div class="m-dot"></div><div class="m-dot"></div></div>
       </div>
     </a>
-    <a class="u press m-cta" href="#pillars">
-      <span class="m-cta__label" data-t="mobileCta"></span>
-      <span class="m-cta__go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#F0781E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
+    <!-- 65th-anniversary landing: the pillar photos drift, blurred, behind the pulsing 65 logo. A tap anywhere opens Our pillars (the link above). -->
+    <div class="m-landing" aria-hidden="false">
+      <h1 class="sr-only">Ayala Foundation, 65 years</h1>
+      <div class="m-landing__logo">
+        <div class="m-landing__pulse" aria-hidden="true"><img class="m-shape" style="--i:0" src="assets/motif-dots.webp" alt="" draggable="false"><img class="m-shape" style="--i:1" src="assets/motif-tri.webp" alt="" draggable="false"><img class="m-shape" style="--i:2" src="assets/motif-arcs.webp" alt="" draggable="false"><img class="m-shape" style="--i:3" src="assets/motif-star.webp" alt="" draggable="false"><img class="m-shape" style="--i:4" src="assets/motif-bars.webp" alt="" draggable="false"></div>
+        <div class="m-landing__mark"><img class="m-piece m-piece--blue" src="assets/logo-65-blue.webp" alt="" draggable="false"><img class="m-piece m-piece--top" src="assets/logo-65-top.webp" alt="" draggable="false"><img class="m-piece m-piece--bottom" src="assets/logo-65-bottom.webp" alt="" draggable="false"><span class="m-shine"></span></div>
+      </div>
+      <p class="m-landing__hint" aria-hidden="true">TAP TO EXPLORE</p>
+    </div>
   </section>
 
   <!-- Our pillars -->
   <section class="view view--programs" data-view="programs" hidden>
     <div class="m-head">
+      <a class="m-badge" href="#" aria-label="Back to the start"><img class="m-piece m-piece--blue" src="assets/logo-65-blue.webp" alt="" draggable="false"><img class="m-piece m-piece--top" src="assets/logo-65-top.webp" alt="" draggable="false"><img class="m-piece m-piece--bottom" src="assets/logo-65-bottom.webp" alt="" draggable="false"></a>
       <div class="m-accent"></div>
       <h1 class="m-h1" data-t="allTitle"></h1>
       <p class="m-text" data-t="pillarsIntro"></p>
@@ -112,6 +117,7 @@
       <div class="slot" data-for-prog="community" data-src="assets/m/community-card.webp" data-ph="Community Development hero photo"></div>
     </div>
     <div class="m-band">
+      <span class="m-motif" data-for-prog="community" aria-hidden="true"><img src="assets/motif-dots.webp" alt="" draggable="false"></span><span class="m-motif" data-for-prog="arts" aria-hidden="true"><img src="assets/motif-arcs.webp" alt="" draggable="false"></span><span class="m-motif" data-for-prog="leadership" aria-hidden="true"><img src="assets/motif-star.webp" alt="" draggable="false"></span><span class="m-motif" data-for-prog="bigbets" aria-hidden="true"><img src="assets/motif-tri.webp" alt="" draggable="false"></span>
       <div class="m-eyebrow" data-pg="tag"></div>
       <h1 class="m-title" data-pg="title"></h1>
       <p class="m-band__body" data-pg="body"></p>
@@ -185,6 +191,6 @@
 <script src="programs.js?v=6e9cd8bb5f"></script>
 <script src="project-view.js?v=e59e9c0843"></script>
 <script src="analytics.js?v=b8a9c1a11e"></script>
-<script src="mobile.js?v=8212448a94"></script>
+<script src="mobile.js?v=fba20c8dc0"></script>
 </body>
 </html>

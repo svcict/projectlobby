@@ -718,3 +718,69 @@ a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; 
 .pj-cycle__body { font-size: 15px; line-height: 1.5; }
 .pj-cycle__title { margin-bottom: 6px; font-size: 18px; font-weight: 700; color: #0322B1; }
 .pj-cycle__icons { order: -1; }
+
+/* ---------- 65th-anniversary landing (phone) ---------- */
+
+/* Home is one full screen: the pillar photos (the old slideshow) fill it, blurred
+   and washed with white, and the pulsing 65 logo sits on top. The whole photo
+   area is the link to Our pillars; the logo layer lets taps through. */
+.view--home { padding: 0; gap: 0; position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.view--home .m-slides { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; z-index: 0; }
+.view--home .m-slide { filter: blur(6px); }
+.view--home .m-slides::after { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.45); }
+.view--home .m-tagline, .view--home .m-slides__foot { display: none; }
+.m-landing { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 24px 20px 72px; pointer-events: none; }
+.m-landing__logo { --logo: min(72vw, 320px); position: relative; width: var(--logo); height: var(--logo); }
+.m-landing__mark, .m-badge { position: relative; display: block; border-radius: 50%; background: #FFFFFF; overflow: hidden; }
+.m-landing__mark { position: absolute; inset: 0; box-shadow: 0 16px 44px rgba(4, 31, 63, 0.25); }
+.m-piece { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.m-landing__pulse { position: absolute; inset: 0; }
+.m-shape { position: absolute; left: 50%; top: 50%; width: 78%; height: 78%; object-fit: contain; opacity: 0; transform: translate(-50%, -50%); }
+.m-shine {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 38%; opacity: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-130%) skewX(-18deg);
+}
+.m-landing__hint { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.12em; color: var(--blue); }
+
+/* The logo builds in each time Home shows, then swells slowly; the logo's own
+   motifs spread out behind it, a light sweep crosses it, and the hint fades. */
+@keyframes m-from-left { from { transform: translateX(-26%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-from-top { from { transform: translateY(-14%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-from-bottom { from { transform: translateY(14%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes m-shape { 0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0; } 4% { opacity: 0.8; } 20%, 100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
+@keyframes m-shine { 0% { transform: translateX(-130%) skewX(-18deg); opacity: 1; } 28%, 100% { transform: translateX(330%) skewX(-18deg); opacity: 1; } }
+@keyframes m-hint { 0%, 100% { opacity: 1; } 50% { opacity: 0.04; } }
+.m-piece { animation: 2000ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.m-landing .m-piece--blue { animation-name: m-from-left; }
+.m-landing .m-piece--top { animation-name: m-from-top; animation-delay: 500ms; }
+.m-landing .m-piece--bottom { animation-name: m-from-bottom; animation-delay: 1000ms; }
+.m-landing__mark { animation: m-swell 3.6s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+.m-shape { animation: m-shape 7.2s cubic-bezier(0.23, 1, 0.32, 1) infinite; animation-delay: calc(var(--i) * 1.44s); }
+.m-shine { animation: m-shine 7.2s ease-in-out 3.8s infinite; }
+.m-landing__hint { animation: m-hint 4.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.m-badge .m-piece { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .m-piece, .m-landing__mark, .m-shape, .m-shine, .m-landing__hint { animation: none; }
+  .m-landing__hint { opacity: 1; }
+}
+
+/* Our pillars: the small 65 badge goes back to the pulse. */
+.m-badge { width: 72px; height: 72px; flex: none; box-shadow: 0 6px 18px rgba(4, 31, 63, 0.18); margin-bottom: 6px; }
+.m-badge:active { transform: scale(0.97); }
+
+/* A pillar's motif (cut from the logo) sits on the orange rule under the photo. */
+.m-band { position: relative; }
+.m-motif {
+  position: absolute; z-index: 2; right: 20px; top: -42px; width: 84px; height: 84px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 6px 18px rgba(4, 31, 63, 0.28); display: flex; align-items: center; justify-content: center;
+}
+.m-motif img { width: 54px; height: 54px; object-fit: contain; display: block; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .view--home { display: flex; padding: 0; }
+  .view--home .m-slides { aspect-ratio: auto; }
+  .m-landing { gap: 16px; padding: 12px 20px 28px; }
+  .m-landing__logo { --logo: min(56vh, 240px); }
+  .m-landing__hint { font-size: 14px; }
+}
