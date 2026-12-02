@@ -1,0 +1,21 @@
+# Deploys the CMS (editing app + API) as one Cloudflare Worker. See README.md.
+name = "lobby-cms"
+main = "worker/index.mjs"
+compatibility_date = "2025-01-01"
+
+# The built editing app (npm run build writes it here).
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+GITHUB_REPO = "svcict/projectlobby"
+GITHUB_BRANCH = "main"
+SITE_URL = "https://svcict.github.io/projectlobby"
+# Fill in after creating the Access application (README, step 3):
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+# Administrators (can also restore earlier versions), comma separated:
+ADMINS = ""
+# Secret, set with:  npx wrangler secret put GITHUB_TOKEN
