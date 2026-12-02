@@ -52,9 +52,10 @@
   const copyEl = $('#programsCopy');
   const idleEl = $('#idle');
 
-  // The 65th-anniversary edition (index.html?v=65) opens, and returns after a
-  // visit, on Our pillars blurred behind a pulsing 65 logo instead of Home.
-  const HOME = new URLSearchParams(location.search).get('v') === '65' ? 'landing' : 'home';
+  // The 65th-anniversary edition is the default: the kiosk opens, and returns
+  // after a visit, on Our pillars blurred behind a pulsing 65 logo. The earlier
+  // design that opens on Home is still at index.html?v=classic.
+  const HOME = new URLSearchParams(location.search).get('v') === 'classic' ? 'home' : 'landing';
   const MID = Math.floor((PROGRAM_COUNT - 1) / 2);
   if (HOME === 'landing') document.getElementById('stage').classList.add('edition-65');
 

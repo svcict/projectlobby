@@ -67,7 +67,7 @@ const server = http.createServer((req, res) => {
   // ---------- Content ----------
   section('Program content');
   const probe = await browser.newPage();
-  await probe.goto(`${base}/index.html?kiosk`);
+  await probe.goto(`${base}/index.html?kiosk&v=classic`);
   const data = await probe.evaluate(() => ({ programs: window.KIOSK_PROGRAMS, pages: ['community', 'arts', 'leadership', 'bigbets'] }));
   const programs = data.programs;
   const ids = Object.keys(programs).filter((id) => programs[id].en);
@@ -96,7 +96,19 @@ const server = http.createServer((req, res) => {
     const problems = [];
     const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
     const p = await ctx.newPage(); watch(p, 'kiosk', problems);
-    await p.goto(`${base}/index.html`); await p.waitForTimeout(900);
+    await p.goto(`${base}/index.html?v=classic`); await p.waitForTimeout(900);
+    {
+      const d = await ctx.newPage(); watch(d, 'landing', problems);
+      await d.goto(`${base}/index.html`); await d.waitForTimeout(900);
+      const m = await d.evaluate(() => document.getElementById('landing').dataset.mode);
+      m === 'hero' ? pass('the default page opens on the pulsing 65 logo') : fail(`default page opened in mode ${m} (needs the 65 landing)`);
+      await d.mouse.click(300, 800); await d.waitForTimeout(1200);
+      const m2 = await d.evaluate(() => document.getElementById('landing').dataset.mode + '/' + document.querySelector('.screen--programs').classList.contains('is-active'));
+      m2 === 'badge/true' ? pass('a touch opens Our pillars with the logo as a badge') : fail(`after a touch: ${m2}`);
+      await d.mouse.click(164, 140); await d.waitForTimeout(1200);
+      (await d.evaluate(() => document.getElementById('landing').dataset.mode)) === 'hero' ? pass('touching the badge returns to the pulse') : fail('touching the badge did not return to the pulse');
+      await d.close();
+    }
     const figs = await p.evaluate(() => [...document.querySelectorAll('.home-stat')].map((e) => e.textContent.trim()).filter(Boolean).length);
     figs === 4 ? pass('home shows 4 figures') : fail(`home shows ${figs} figures (needs 4)`);
     await p.click('.touch'); await p.waitForTimeout(600);
@@ -130,17 +142,17 @@ const server = http.createServer((req, res) => {
     // Offline start
     section('Offline start');
     const o = await ctx.newPage();
-    await o.goto(`${base}/index.html`); await o.evaluate(() => navigator.serviceWorker.ready); await o.reload(); await o.waitForTimeout(2200);
+    await o.goto(`${base}/index.html?v=classic`); await o.evaluate(() => navigator.serviceWorker.ready); await o.reload(); await o.waitForTimeout(2200);
     await ctx.setOffline(true);
     const o2 = await ctx.newPage();
-    await o2.goto(`${base}/index.html`); await o2.waitForTimeout(1500);
+    await o2.goto(`${base}/index.html?v=classic`); await o2.waitForTimeout(1500);
     const off = await o2.evaluate(() => ({ figs: document.querySelectorAll('.home-stat').length, photos: [...document.querySelectorAll('.slide img')].filter((i) => i.naturalWidth).length }));
     (off.figs === 4 && off.photos === 4) ? pass('starts and shows its photos with the internet off') : fail(`offline start: ${off.figs} figures, ${off.photos} photos`);
     await ctx.setOffline(false);
 
     // Idle reload rules
     section('Idle reload rules');
-    const u = await ctx.newPage(); await u.goto(`${base}/index.html`); await u.waitForTimeout(1500);
+    const u = await ctx.newPage(); await u.goto(`${base}/index.html?v=classic`); await u.waitForTimeout(1500);
     (await u.evaluate(() => window.kioskUpdates.check({ idleMs: 0 }))) === 'current' ? pass('no new release: stays put') : fail('reloaded without a new release');
     await u.click('.touch'); await u.waitForTimeout(500);
     const inTheMiddle = fs.statSync(path.join(root, 'programs.js'));
