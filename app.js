@@ -567,7 +567,7 @@
       if (state.dragging || reducedMotion() || Date.now() - lastTouch < 3000) return;
       if (state.idx + dir < 0 || state.idx + dir > PROGRAM_COUNT - 1) dir = -dir;
       go(state.idx + dir);
-    }, 3500);
+    }, 5000);
   }
 
   // ---------- Home photo rotation ----------
