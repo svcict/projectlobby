@@ -12,6 +12,7 @@
 
   const DESIGN_W = 1920, DESIGN_H = 1080;
   const PROGRAM_COUNT = 4;
+  const TAP_SLOP = 28;   // design px a finger may drift and still count as a tap
   // Carousel card index → the pillar page it opens.
   // Carousel order, as on the foundation's pillar diagram: the three strategic
   // pillars, then the big bet. Copy keys stay p0-p3 / d0-d3 by pillar (COPY_KEY).
@@ -465,14 +466,33 @@
     'keep-going': () => bump()
   };
 
-  stage.addEventListener('click', (e) => {
-    const tab = e.target.closest('[data-pj-tab]');
+  function activate(target, x, y) {
+    const tab = target.closest('[data-pj-tab]');
     if (tab) { setState({ projTab: +tab.dataset.pjTab }); return; }
-    const el = e.target.closest('[data-action]');
+    const el = target.closest('[data-action]');
     // Learn more blooms the pillar's motif; the supporting card blooms its bars.
-    if (el && el.dataset.action === 'explore') burst(PROGRAM_PAGES[state.idx], e.clientX, e.clientY);
-    if (el && el.dataset.project === 'ccv') burst('ccv', e.clientX, e.clientY);
+    if (el && el.dataset.action === 'explore') burst(PROGRAM_PAGES[state.idx], x, y);
+    if (el && el.dataset.project === 'ccv') burst('ccv', x, y);
     if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el);
+  }
+
+  // Touch taps. A fingertip rarely stays perfectly still, and the browser then
+  // drops its own click, so a tap that drifted a little would do nothing. Here a
+  // touch that lifts within TAP_SLOP of where it landed counts, and the click
+  // that may follow it is ignored. Mouse and keyboard still use plain clicks.
+  let tapDown = null, lastTapAt = 0;
+  stage.addEventListener('pointerdown', (e) => { tapDown = { x: e.clientX, y: e.clientY, target: e.target, id: e.pointerId }; }, true);
+  stage.addEventListener('pointerup', (e) => {
+    const d = tapDown; tapDown = null;
+    if (!d || d.id !== e.pointerId || e.pointerType === 'mouse') return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) / state.scale > TAP_SLOP) return;
+    if (!d.target.closest('[data-action], [data-pj-tab]')) return;
+    lastTapAt = Date.now();
+    activate(d.target, e.clientX, e.clientY);
+  }, true);
+  stage.addEventListener('click', (e) => {
+    if (Date.now() - lastTapAt < 600) return;   // already handled on touch-up
+    activate(e.target, e.clientX, e.clientY);
   });
 
   // Tabs from the keyboard: Left/Right move to the neighbouring tab, Home and
@@ -497,13 +517,13 @@
     const card = e.target.closest('[data-card]');
     const pressed = card && +card.dataset.card !== state.idx ? card : null;
     if (pressed) pressed.classList.add('is-pressed');
-    drag = { x: e.clientX, t: performance.now(), id: e.pointerId, moved: false, pressed };
+    drag = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, moved: false, pressed, card };
   });
   const release = (d) => { if (d.pressed) d.pressed.classList.remove('is-pressed'); };
   track.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     let dx = (e.clientX - drag.x) / state.scale;
-    if (!drag.moved && Math.abs(dx) > 8) {
+    if (!drag.moved && Math.abs(dx) > TAP_SLOP) {   // a finger wobbles a little; only a real swipe counts as one
       drag.moved = true;
       release(drag);
       try { track.setPointerCapture(drag.id); } catch (_) {}
@@ -524,8 +544,8 @@
     release(d);
     if (!d.moved) {
       if (e.type === 'pointercancel') return;
-      const hit = document.elementFromPoint(e.clientX, e.clientY);
-      const card = hit && hit.closest('[data-card]');
+      // The card pressed (cards may be moving by the time the finger lifts).
+      const card = d.card;
       if (card) { burst(PROGRAM_PAGES[+card.dataset.card], e.clientX, e.clientY); go(+card.dataset.card); }
       return;
     }

@@ -57,6 +57,10 @@ git config core.hooksPath .githooks
 
 `node tools/check.js` opens the whole site in a real browser and checks it: the stamps, program content (one home figure per pillar, missing photos, repeated or empty text), every pillar and every program tab on the kiosk (fit, errors, failed downloads), the phone page at 320, 390 and 768px wide (every screen and tab, sideways scrolling, tap targets, the back arrow), the offline start, the idle reload rules, and unused photos. FAIL means fix before publishing; WARN means look at it. It needs Playwright (`npm i -D playwright`, then `npx playwright install chromium`).
 
+## Touch taps
+
+A fingertip rarely stays perfectly still. A touch that lifts within `TAP_SLOP` (28 design px, in `app.js`) of where it landed counts as a tap, and the pillar cards use the card that was pressed, not whatever is under the finger when it lifts. Fixed controls and the landing screen have `touch-action: none`, so a drifting finger is not taken for a scroll that cancels the tap. Swiping the cards still works.
+
 ## Kiosk reliability (`kiosk.js`, `sw.js`)
 
 - **New releases:** every 5 minutes the kiosk checks `index.html`, and every script and stylesheet, for a change (the `?v=` stamps, or the file's own ETag or Last-Modified). If anything changed it reloads, but only from the idle Home screen (30 seconds with no touch, no warning, no thank-you card showing), so a visitor is never interrupted. It also reloads once a day to start clean.

@@ -1123,3 +1123,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .pj-cycle__node--left .pj-cycle__title, .pj-cycle__node--right .pj-cycle__title { order: 1; margin: 0 0 6px; }
 .pj-cycle__node--left .pj-cycle__body, .pj-cycle__node--right .pj-cycle__body { order: 2; }
 .pj-cycle__node--left .pj-cycle__icons, .pj-cycle__node--right .pj-cycle__icons { margin-bottom: 6px; }
+
+/* Fixed controls and the landing screen never scroll, so a finger that drifts
+   while tapping must not be taken as the start of a pan (which cancels the tap). */
+.landing, .landing__scrim, .landing__logo, .track, .programs__cta, .bar, .support, .arrow { touch-action: none; }
