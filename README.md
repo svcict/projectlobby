@@ -24,7 +24,7 @@ Plain HTML/CSS/JS with no build step. It is built from the Claude Design files "
 
 ## 65th-anniversary edition
 
-`index.html?v=65` opens on Our pillars, blurred, with the 65 years logo (`assets/logo-65-lockup.webp`) pulsing in the middle. A touch anywhere clears the blur and the logo shrinks to a badge above "Our pillars" (it stays there while that screen shows). Home is skipped and the Home button is hidden: after 5 seconds without a touch (`LANDING_IDLE_MS` in `app.js`) it returns to the blurred landing, with no warning. Without `?v=65` the kiosk is unchanged. The logo is the full 65 years + Ayala Foundation lockup, cropped to its artwork on a transparent square (1200 px); replace `assets/logo-65-lockup.webp` to change it.
+`index.html?v=65` opens on Our pillars, blurred, with the 65 years logo (`assets/logo-65-lockup.webp`) pulsing in the middle, with "CLICK ME" curved under it. A touch anywhere clears the blur and the logo shrinks to a badge above "Our pillars" (it stays there while that screen shows). Home is skipped and the Home button is hidden: after 5 seconds without a touch (`LANDING_IDLE_MS` in `app.js`) it returns to the blurred landing, with no warning. Without `?v=65` the kiosk is unchanged. The logo is the full 65 years + Ayala Foundation lockup, cropped to its artwork on a transparent square (1200 px); replace `assets/logo-65-lockup.webp` to change it.
 
 ## Pillars and programs
 
