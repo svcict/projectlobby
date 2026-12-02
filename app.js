@@ -55,6 +55,7 @@
   // visit, on Our pillars blurred behind a pulsing 65 logo instead of Home.
   const HOME = new URLSearchParams(location.search).get('v') === '65' ? 'landing' : 'home';
   const MID = Math.floor((PROGRAM_COUNT - 1) / 2);
+  if (HOME === 'landing') document.getElementById('stage').classList.add('edition-65');
 
   const state = {
     screen: HOME, prog: 'arts', project: null, projTab: 0, slide: 0,
