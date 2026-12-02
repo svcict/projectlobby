@@ -111,6 +111,13 @@
   }
   state.scale = 1;
 
+  // The program page's motif badge rides on the rule under the photo.
+  (() => {
+    const heroes = $('#pjHeroes'), badge = $('.panel__motif--project');
+    if (!heroes || !badge || !window.ResizeObserver) return;
+    new ResizeObserver(() => { badge.style.top = `${heroes.offsetHeight - 75}px`; }).observe(heroes);
+  })();
+
   // ---------- 65 edition: landing logo ----------
   // Hero: big, centred, pulsing. Badge: small, above "Our pillars". Off: gone.
   const landing = $('#landing'), landingLogo = $('#landingLogo');
@@ -169,6 +176,7 @@
     $$('[data-pg]').forEach((el) => { el.textContent = pg[el.dataset.pg]; });
     $$('[data-hero]').forEach((el) => el.classList.toggle('is-on', el.dataset.hero === state.prog));
     $$('[data-for-prog]').forEach((el) => { el.hidden = el.dataset.forProg !== state.prog; });
+    $$('[data-for-project]').forEach((el) => { el.hidden = el.dataset.forProject !== state.project; });
     $$('[data-tile]').forEach((el) => { el.hidden = el.dataset.tile === state.prog; });
     renderProjectList(t);
     renderProject(t);
