@@ -734,7 +734,6 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .landing__hint text {
   font: 600 44px 'Schibsted Grotesk', sans-serif; letter-spacing: 0.12em; fill: var(--blue);
-  paint-order: stroke; stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round;
 }
 .landing[data-mode="hero"] .landing__hint { opacity: 1; }
 .landing__mark {
