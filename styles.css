@@ -737,11 +737,6 @@ img { -webkit-user-drag: none; user-select: none; }
 .landing[data-mode="hero"] .landing__mark { animation: landing-swell 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
 .landing[data-mode="hero"] .landing__ring { animation: landing-ring 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
 .landing[data-mode="hero"] .landing__ring--late { animation-delay: 1.2s; }
-.landing__touch {
-  position: absolute; left: 50%; bottom: 72px; width: 560px; margin-left: -280px;
-  opacity: 0; pointer-events: none; transition: opacity 250ms var(--ease-out);
-}
-.landing[data-mode="hero"] .landing__touch { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   .landing[data-mode="hero"] .landing__mark, .landing[data-mode="hero"] .landing__ring { animation: none; }
   .landing__logo { transition: opacity 200ms; }
