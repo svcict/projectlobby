@@ -52,13 +52,14 @@
   const idleEl = $('#idle');
 
   // The 65th-anniversary edition (index.html?v=65) opens, and returns after a
-  // visit, on a landing screen with the pulsing 65 logo instead of straight on Home.
+  // visit, on Our pillars blurred behind a pulsing 65 logo instead of Home.
   const HOME = new URLSearchParams(location.search).get('v') === '65' ? 'landing' : 'home';
+  const MID = Math.floor((PROGRAM_COUNT - 1) / 2);
 
   const state = {
     screen: HOME, prog: 'arts', project: null, projTab: 0, slide: 0,
     warn: false, count: WARN_SECONDS,
-    idx: 0, txtIdx: 0, txtOut: false, dragX: 0, dragging: false
+    idx: HOME === 'landing' ? MID : 0, txtIdx: HOME === 'landing' ? MID : 0, txtOut: false, dragX: 0, dragging: false
   };
 
   // ---------- One-time setup ----------
@@ -102,8 +103,26 @@
     stage.style.width = Math.max(DESIGN_W, w / s) + 'px';
     stage.style.height = Math.max(DESIGN_H, h / s) + 'px';
     stage.style.transform = `scale(${s})`;
+    renderLanding();
   }
   state.scale = 1;
+
+  // ---------- 65 edition: landing logo ----------
+  // Hero: big, centred, pulsing. Badge: small, above "Our pillars". Off: gone.
+  const landing = $('#landing'), landingLogo = $('#landingLogo');
+  const BADGE = { x: 64, y: 56, size: 150 };
+  function renderLanding() {
+    if (HOME !== 'landing') return;
+    landing.hidden = false;
+    const mode = state.screen === 'landing' ? 'hero' : state.screen === 'programs' ? 'badge' : 'off';
+    const W = stage.offsetWidth, H = stage.offsetHeight;
+    landingLogo.style.transform = mode === 'hero'
+      ? `translate(${(W - 560) / 2}px, ${(H - 550) / 2 - 60}px)`
+      : `translate(${BADGE.x}px, ${BADGE.y}px) scale(${BADGE.size / 560})`;
+    landing.dataset.mode = mode;
+    stage.classList.toggle('is-landing', mode === 'hero');
+    landingLogo.setAttribute('aria-hidden', String(mode === 'off'));
+  }
 
   // ---------- Rendering ----------
 
@@ -114,12 +133,14 @@
 
     $$('[data-screen]').forEach((el) => {
       // The program page is the base layer and always stays painted.
-      const on = el.dataset.screen === state.screen || el.dataset.screen === 'program';
+      const on = el.dataset.screen === state.screen || el.dataset.screen === 'program' || (state.screen === 'landing' && el.dataset.screen === 'programs');
       el.classList.toggle('is-active', on);
       el.setAttribute('aria-hidden', String(el.dataset.screen !== state.screen));
       // Screens out of view can't take keyboard focus either.
       el.inert = el.dataset.screen !== state.screen;
     });
+
+    renderLanding();
 
     // Pillar page.
     const pg = window.pillarPage(t, state.prog);
@@ -402,11 +423,11 @@
   }
 
   // Opening "Our programs" from home always starts on the middle card.
-  const startExplore = () => openList(Math.floor((PROGRAM_COUNT - 1) / 2));
+  const startExplore = () => openList(MID);
 
   const ACTIONS = {
     'explore-start': startExplore,
-    'landing-start': () => setState({ screen: 'home' }),
+    'landing-start': startExplore,
     'start-over': goHome,
     'end-visit': endVisit,
     'all-programs': () => openList(0),
@@ -527,8 +548,6 @@
 
   setInterval(() => {
     if (state.screen === 'home') setState({ slide: (state.slide + 1) % slides.length });
-    // 65 edition: a Home left alone returns to the landing screen.
-    if (HOME === 'landing' && state.screen === 'home' && Date.now() - lastTouch >= IDLE_MS) setState({ screen: 'landing' });
   }, SLIDE_MS);
 
   // ---------- Boot ----------
