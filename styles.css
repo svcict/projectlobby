@@ -727,13 +727,13 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .landing[data-mode="hero"] .landing__logo, .landing[data-mode="badge"] .landing__logo { opacity: 1; }
 .landing[data-mode="hero"] .landing__logo { pointer-events: auto; }
-/* "CLICK TO EXPLORE" curves under the circle, following its edge; fades out once touched. */
+/* "TAP TO EXPLORE" curves under the circle, following its edge; fades out once touched. */
 .landing__hint {
   position: absolute; left: -170px; top: -175px; width: 900px; height: 900px; overflow: visible;
   opacity: 0; transition: opacity 250ms var(--ease-out); pointer-events: none;
 }
 .landing__hint text {
-  font: 800 44px 'Schibsted Grotesk', sans-serif; letter-spacing: 0.12em; fill: var(--orange);
+  font: 600 44px 'Schibsted Grotesk', sans-serif; letter-spacing: 0.12em; fill: var(--blue);
   paint-order: stroke; stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round;
 }
 .landing[data-mode="hero"] .landing__hint { opacity: 1; }
