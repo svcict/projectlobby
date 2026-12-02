@@ -726,14 +726,12 @@ img { -webkit-user-drag: none; user-select: none; }
   transition: transform 800ms cubic-bezier(0.77, 0, 0.175, 1), opacity 200ms var(--ease-out);
 }
 .landing[data-mode="hero"] .landing__logo, .landing[data-mode="badge"] .landing__logo { opacity: 1; }
-.landing[data-mode="hero"] .landing__logo { pointer-events: auto; }
-/* "TAP TO EXPLORE" curves under the circle, following its edge; fades out once touched. */
+.landing[data-mode="hero"] .landing__logo, .landing[data-mode="badge"] .landing__logo { pointer-events: auto; border-radius: 50%; }
+/* "TAP TO EXPLORE" sits straight under the circle; fades out once touched. */
 .landing__hint {
-  position: absolute; left: -170px; top: -175px; width: 900px; height: 900px; overflow: visible;
+  position: absolute; left: -120px; right: -120px; top: 618px; text-align: center; white-space: nowrap;
+  font: 600 44px 'Schibsted Grotesk', sans-serif; letter-spacing: 0.12em; color: var(--blue);
   opacity: 0; transition: opacity 250ms var(--ease-out); pointer-events: none;
-}
-.landing__hint text {
-  font: 600 44px 'Schibsted Grotesk', sans-serif; letter-spacing: 0.12em; fill: var(--blue);
 }
 .landing[data-mode="hero"] .landing__hint { opacity: 1; }
 /* Fades softly out and in (one continuous, eased wave) rather than pulsing. */

@@ -431,7 +431,8 @@
 
   const ACTIONS = {
     'explore-start': startExplore,
-    'landing-start': startExplore,
+    // On the pulse a touch opens Our pillars; on the badge above "Our pillars" it goes back to the pulse.
+    'landing-start': () => (state.screen === 'landing' ? startExplore() : goHome()),
     'start-over': goHome,
     'end-visit': endVisit,
     'all-programs': () => openList(0),
