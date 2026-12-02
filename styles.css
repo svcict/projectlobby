@@ -706,7 +706,7 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* Our pillars shows through, blurred, until the first touch. The 65 logo is
    placed by app.js: big and pulsing in the middle, then a small badge above
-   "Our pillars". The mark swells slowly with two soft rings spreading from it
+   "Our pillars". The mark swells slowly while the logo motifs spread from behind it
    (still for reduced motion). */
 .landing { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .landing[hidden] { display: none; }
@@ -744,15 +744,24 @@ img { -webkit-user-drag: none; user-select: none; }
   box-shadow: 0 24px 64px rgba(4, 31, 63, 0.25); transform-origin: center;
 }
 .landing__mark .slot { position: absolute; inset: 0; width: auto; height: auto; }
-.landing__ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--orange); opacity: 0; }
-.landing__ring--late { border-color: var(--blue); }
+/* Pulse: five motifs from the logo (dots, triangles, arcs, compass star, bars)
+   spread out from behind the circle one after another, orange and blue. */
+.landing__pulse { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.landing__shape { opacity: 0; transform-origin: 280px 280px; }
+.landing__shape--o { fill: var(--orange); stroke: var(--orange); }
+.landing__shape--b { fill: var(--blue); stroke: var(--blue); }
+.landing__shape--line { fill: none; stroke-width: 24; }
+.landing__shape:not(.landing__shape--line) { stroke: none; }
+@keyframes landing-shape {
+  0% { transform: scale(0.85); opacity: 0; }
+  4% { opacity: 0.8; }
+  20%, 100% { transform: scale(2.3); opacity: 0; }
+}
+.landing[data-mode="hero"] .landing__shape { animation: landing-shape 4.8s cubic-bezier(0.23, 1, 0.32, 1) infinite; animation-delay: calc(var(--i) * 0.96s); }
 @keyframes landing-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-@keyframes landing-ring { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.6); opacity: 0; } }
 .landing[data-mode="hero"] .landing__mark { animation: landing-swell 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
-.landing[data-mode="hero"] .landing__ring { animation: landing-ring 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
-.landing[data-mode="hero"] .landing__ring--late { animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) {
-  .landing[data-mode="hero"] .landing__mark, .landing[data-mode="hero"] .landing__ring, .landing[data-mode="hero"] .landing__hint { animation: none; }
+  .landing[data-mode="hero"] .landing__mark, .landing[data-mode="hero"] .landing__shape, .landing[data-mode="hero"] .landing__hint { animation: none; }
   .landing__logo { transition: opacity 200ms; }
 }
 

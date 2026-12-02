@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="redirect.js?v=ce224bf439"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9d3890254f">
+<link rel="stylesheet" href="styles.css?v=6767303bd7">
 </head>
 <body>
 <div class="viewport">
@@ -195,7 +195,14 @@
     <div class="landing__scrim" data-action="landing-start"></div>
     <h1 class="sr-only">Ayala Foundation, 65 years</h1>
     <div class="landing__logo" id="landingLogo" data-action="landing-start">
-      <span class="landing__ring"></span><span class="landing__ring landing__ring--late"></span>
+      <!-- Pulse: the logo's own motifs (dots, triangles, arcs, compass star, bars) spread out one after another. -->
+      <svg class="landing__pulse" viewBox="0 0 560 560" aria-hidden="true">
+        <g class="landing__shape landing__shape--o" style="--i:0"><circle cx="130" cy="130" r="50"/><circle cx="280" cy="130" r="50"/><circle cx="430" cy="130" r="50"/><circle cx="130" cy="280" r="50"/><circle cx="280" cy="280" r="50"/><circle cx="430" cy="280" r="50"/><circle cx="130" cy="430" r="50"/><circle cx="280" cy="430" r="50"/><circle cx="430" cy="430" r="50"/></g>
+        <g class="landing__shape landing__shape--b" style="--i:1"><path d="M95 95h130v130z"/><path d="M225 95h130v130z"/><path d="M355 95h130v130z"/><path d="M225 225h130v130z"/><path d="M355 225h130v130z"/><path d="M355 355h130v130z"/><path d="M95 225v130h130z"/><path d="M225 355v130h130z"/></g>
+        <g class="landing__shape landing__shape--o landing__shape--line" style="--i:2"><path d="M130 320A110 110 0 0 1 240 430"/><path d="M130 260A170 170 0 0 1 300 430"/><path d="M130 200A230 230 0 0 1 360 430"/><path d="M130 140A290 290 0 0 1 420 430"/></g>
+        <g class="landing__shape landing__shape--b" style="--i:3"><path d="M280 40Q292 268 520 280Q292 292 280 520Q268 292 40 280Q268 268 280 40Z"/><path d="M280 40Q292 268 520 280Q292 292 280 520Q268 292 40 280Q268 268 280 40Z" transform="rotate(45 280 280) translate(84 84) scale(.7)"/></g>
+        <g class="landing__shape landing__shape--o" style="--i:4"><rect x="100" y="140" width="60" height="280" rx="4"/><rect x="200" y="140" width="60" height="280" rx="4"/><rect x="300" y="140" width="60" height="280" rx="4"/><rect x="400" y="140" width="60" height="280" rx="4"/></g>
+      </svg>
       <svg class="landing__hint" viewBox="0 0 900 900" aria-hidden="true"><defs><path id="hintArc" d="M 40 450 A 410 410 0 0 0 860 450"/></defs><text><textPath href="#hintArc" startOffset="50%" text-anchor="middle">TAP TO EXPLORE</textPath></text></svg>
       <div class="landing__mark"><div class="slot slot--contain" data-src="assets/logo-65-lockup.webp" data-ph="Ayala Foundation 65 years logo"></div></div>
     </div>
