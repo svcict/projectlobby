@@ -22,6 +22,10 @@ Plain HTML/CSS/JS with no build step. It is built from the Claude Design files "
 - `programs.js`: every program page's content
 - `project-view.js`: turns `programs.js` into page sections for both the kiosk and the phone
 
+## 65th-anniversary edition
+
+`index.html?v=65` opens on a landing screen: the 65 years logo (`assets/logo-65.webp`), pulsing, with a "Touch to explore" button that opens Home. A visit that ends, or a Home left alone for 75 seconds, returns to it. Without `?v=65` the kiosk is unchanged. The logo was upscaled from a 116 px file, so swap in a larger one (same name, transparent background) for a sharper result.
+
 ## Pillars and programs
 
 The four carousel cards are **pillars**, in the order of the foundation's pillar diagram: Community Development, Arts and Culture, Leadership Development (the strategic pillars), then Education (the big bet). Each pillar has a page listing its **programs** (Ayala Museum, Filipinas Heritage Library, Scholarships, Ayala Young Leaders, Atletang Ayala, CENTEX Digital Education, CENTEX Early Grades Program, El Nido, Puerto Galera). Pillar page text is in `copy.js`. Each card is labelled Strategic pillar or Big bet. Corporate Citizenship and Volunteerism (`ccv`, pillar `support` in `programs.js`) supports all of them: it opens from the dashed "Supported by" strip on the pillars screen, and on the phone at `#program/ccv`. It has no hero photo yet.

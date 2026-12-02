@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="redirect.js?v=ce224bf439"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=15a74f8b5b">
+<link rel="stylesheet" href="styles.css?v=06fab80acc">
 </head>
 <body>
 <div class="viewport">
@@ -150,6 +150,19 @@
     </div>
   </div>
 
+  <!-- Landing (?v=65 edition only): the 65th-anniversary logo, pulsing, is the first thing seen. A touch opens Home. -->
+  <div class="screen screen--landing" data-screen="landing" data-action="landing-start">
+    <h1 class="sr-only">Ayala Foundation, 65 years</h1>
+    <div class="landing__logo">
+      <span class="landing__ring"></span><span class="landing__ring landing__ring--late"></span>
+      <div class="landing__mark"><div class="slot slot--contain" data-src="assets/logo-65.webp" data-ph="Ayala Foundation 65 years logo"></div></div>
+    </div>
+    <button class="u press touch landing__touch" data-action="landing-start">
+      <span class="touch__label" data-t="touch"></span>
+      <span class="touch__go" data-icon="chevron-orange-30"></span>
+    </button>
+  </div>
+
   <!-- Our pillars -->
   <div class="screen screen--programs" data-screen="programs">
     <section class="programs">
@@ -214,7 +227,7 @@
 <script src="copy.js?v=5444ad1a98"></script>
 <script src="programs.js?v=6e9cd8bb5f"></script>
 <script src="project-view.js?v=e59e9c0843"></script>
-<script src="app.js?v=347115cf6f"></script>
+<script src="app.js?v=2f6ad7d3ad"></script>
 <script src="kiosk.js?v=e1b057246b"></script>
 </body>
 </html>

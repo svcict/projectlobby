@@ -94,6 +94,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .screen--program { z-index: 0; }
 .screen--home { z-index: 2; background: var(--blue); grid-template-columns: 860px minmax(0, 1fr); }
 .screen--programs { z-index: 3; background: #FFFFFF; grid-template-columns: minmax(0, 1fr); }
+.screen--landing { z-index: 4; background: #FFFFFF; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding-bottom: 96px; cursor: pointer; }
 
 /* ---------- Shared pieces ---------- */
 
@@ -701,6 +702,30 @@ img { -webkit-user-drag: none; user-select: none; }
 .pj-contact__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .pj-contact__title { font-size: 28px; font-weight: 700; color: var(--blue); }
 .pj-contact__lines { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 22px; line-height: 1.4; color: var(--ink); }
+
+/* ---------- Landing (?v=65) ---------- */
+
+/* The mark breathes: a slow swell with two soft rings spreading from it.
+   It only runs while the screen is showing, and stands still for reduced motion. */
+.landing__logo { align-self: center; position: relative; width: 560px; height: 550px; }
+.landing__mark { position: absolute; inset: 0; transform-origin: center; }
+.landing__ring {
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--orange);
+  opacity: 0;
+}
+.landing__ring--late { border-color: var(--blue); }
+@keyframes landing-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes landing-ring { 0% { transform: scale(0.8); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
+.screen--landing.is-active .landing__mark { animation: landing-swell 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+.screen--landing.is-active .landing__ring { animation: landing-ring 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+.screen--landing.is-active .landing__ring--late { animation-delay: 1.2s; }
+.landing__touch { width: 640px; }
+@media (prefers-reduced-motion: reduce) {
+  .screen--landing.is-active .landing__mark, .screen--landing.is-active .landing__ring { animation: none; }
+}
 
 /* ---------- Home ---------- */
 

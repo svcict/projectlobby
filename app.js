@@ -51,8 +51,12 @@
   const copyEl = $('#programsCopy');
   const idleEl = $('#idle');
 
+  // The 65th-anniversary edition (index.html?v=65) opens, and returns after a
+  // visit, on a landing screen with the pulsing 65 logo instead of straight on Home.
+  const HOME = new URLSearchParams(location.search).get('v') === '65' ? 'landing' : 'home';
+
   const state = {
-    screen: 'home', prog: 'arts', project: null, projTab: 0, slide: 0,
+    screen: HOME, prog: 'arts', project: null, projTab: 0, slide: 0,
     warn: false, count: WARN_SECONDS,
     idx: 0, txtIdx: 0, txtOut: false, dragX: 0, dragging: false
   };
@@ -361,7 +365,7 @@
   }
   function goHome() {
     stopWarn();
-    setState({ screen: 'home', warn: false });
+    setState({ screen: HOME, warn: false });
   }
 
   // A visit ends (the warning ran out, or Start over): thank the visitor for
@@ -402,6 +406,7 @@
 
   const ACTIONS = {
     'explore-start': startExplore,
+    'landing-start': () => setState({ screen: 'home' }),
     'start-over': goHome,
     'end-visit': endVisit,
     'all-programs': () => openList(0),
@@ -499,7 +504,7 @@
     if (e && e.target && e.target.closest && e.target.closest('[data-idle-modal]')) return;
     stopWarn();
     if (state.warn) setState({ warn: false });
-    if (state.screen === 'home') return;
+    if (state.screen === 'home' || state.screen === 'landing') return;
     idleTimer = setTimeout(() => {
       setState({ warn: true, count: WARN_SECONDS });
       startIdleBar();
@@ -515,13 +520,15 @@
   // sitting on Home (no warning, no thank-you card), so a reload is safe.
   let lastTouch = Date.now();
   window.addEventListener('pointerdown', () => { lastTouch = Date.now(); }, true);
-  window.lobbyIsIdleHome = (idleMs) => state.screen === 'home' && !state.warn &&
+  window.lobbyIsIdleHome = (idleMs) => (state.screen === 'home' || state.screen === 'landing') && !state.warn &&
     !farewell.classList.contains('is-on') && Date.now() - lastTouch >= idleMs;
 
   // ---------- Home photo rotation ----------
 
   setInterval(() => {
     if (state.screen === 'home') setState({ slide: (state.slide + 1) % slides.length });
+    // 65 edition: a Home left alone returns to the landing screen.
+    if (HOME === 'landing' && state.screen === 'home' && Date.now() - lastTouch >= IDLE_MS) setState({ screen: 'landing' });
   }, SLIDE_MS);
 
   // ---------- Boot ----------
