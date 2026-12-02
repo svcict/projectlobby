@@ -554,6 +554,20 @@
   window.lobbyIsIdleHome = (idleMs) => (state.screen === 'home' || state.screen === 'landing') && !state.warn &&
     !farewell.classList.contains('is-on') && Date.now() - lastTouch >= idleMs;
 
+  // ---------- 65 edition: the pillar cards drift like a carousel ----------
+  // Behind the pulsing logo, and on Our pillars when nobody is touching it,
+  // the cards move on by one every few seconds, turning round at either end.
+  // Touching, dragging or reduced motion pauses it.
+  if (HOME === 'landing') {
+    let dir = 1;
+    setInterval(() => {
+      if (state.screen !== 'landing' && state.screen !== 'programs') return;
+      if (state.dragging || reducedMotion() || Date.now() - lastTouch < 3000) return;
+      if (state.idx + dir < 0 || state.idx + dir > PROGRAM_COUNT - 1) dir = -dir;
+      go(state.idx + dir);
+    }, 3500);
+  }
+
   // ---------- Home photo rotation ----------
 
   setInterval(() => {
