@@ -729,7 +729,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .landing[data-mode="hero"] .landing__logo { pointer-events: auto; }
 /* "CLICK TO EXPLORE" curves under the circle, following its edge; fades out once touched. */
 .landing__hint {
-  position: absolute; left: -170px; top: -175px; width: 900px; height: 1000px; overflow: visible;
+  position: absolute; left: -170px; top: -175px; width: 900px; height: 900px; overflow: visible;
   opacity: 0; transition: opacity 250ms var(--ease-out); pointer-events: none;
 }
 .landing__hint text {
@@ -737,9 +737,6 @@ img { -webkit-user-drag: none; user-select: none; }
   paint-order: stroke; stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round;
 }
 .landing[data-mode="hero"] .landing__hint { opacity: 1; }
-.landing__finger { fill: #FFFFFF; stroke: var(--orange); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; paint-order: stroke; }
-@keyframes landing-tap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-.landing[data-mode="hero"] .landing__finger { animation: landing-tap 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
 .landing__mark {
   position: absolute; inset: 0; border-radius: 50%; background: #FFFFFF;
   box-shadow: 0 24px 64px rgba(4, 31, 63, 0.25); transform-origin: center;
@@ -753,7 +750,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .landing[data-mode="hero"] .landing__ring { animation: landing-ring 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
 .landing[data-mode="hero"] .landing__ring--late { animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) {
-  .landing[data-mode="hero"] .landing__mark, .landing[data-mode="hero"] .landing__ring, .landing[data-mode="hero"] .landing__finger { animation: none; }
+  .landing[data-mode="hero"] .landing__mark, .landing[data-mode="hero"] .landing__ring { animation: none; }
   .landing__logo { transition: opacity 200ms; }
 }
 
