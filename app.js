@@ -20,6 +20,7 @@
   const SLIDE_MS = 7000;
   const IDLE_MS = 75000;
   const WARN_SECONDS = 15;
+  const LANDING_IDLE_MS = 5000;   // 65 edition: back to the pulsing logo after 5 s untouched
 
   const ICONS = (() => {
     const chevron = (size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" style="flex:none;display:block"><path d="M9 5l7 7-7 7" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -527,6 +528,8 @@
     stopWarn();
     if (state.warn) setState({ warn: false });
     if (state.screen === 'home' || state.screen === 'landing') return;
+    // 65 edition: no warning or thank-you card; the logo simply comes back.
+    if (HOME === 'landing') { idleTimer = setTimeout(goHome, LANDING_IDLE_MS); return; }
     idleTimer = setTimeout(() => {
       setState({ warn: true, count: WARN_SECONDS });
       startIdleBar();
@@ -537,6 +540,12 @@
     }, IDLE_MS);
   }
   window.addEventListener('pointerdown', bump);
+  // Dragging or scrolling a screen is activity too (65 edition's 5 s timer).
+  if (HOME === 'landing') {
+    window.addEventListener('pointermove', (e) => { if (e.buttons) bump(); });
+    window.addEventListener('wheel', () => bump(), { passive: true });
+    window.addEventListener('scroll', () => bump(), { capture: true, passive: true });
+  }
 
   // For kiosk.js: true when nobody has touched the screen for idleMs and it is
   // sitting on Home (no warning, no thank-you card), so a reload is safe.
