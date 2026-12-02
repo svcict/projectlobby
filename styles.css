@@ -717,7 +717,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .landing[data-mode="hero"] .landing__scrim { opacity: 1; pointer-events: auto; }
 .screen--programs { transition: opacity 180ms var(--ease-out), filter 500ms var(--ease-out); }
-.stage.is-landing .screen--programs { filter: blur(16px); }
+.stage.is-landing .screen--programs { filter: blur(5.6px); }
 /* The 65 edition has no Home screen to go back to; a visit ends on its own. */
 .edition-65 .screen--programs [data-action="start-over"] { display: none; }
 .landing__logo {
