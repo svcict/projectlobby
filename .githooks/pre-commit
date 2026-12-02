@@ -2,4 +2,6 @@
 # Stamps the ?v= versions on index.html and mobile.html before every commit,
 # so a release can't go out with stale ones.
 # One-time setup in a clone:  git config core.hooksPath .githooks
+# Content is edited in data/*.json; the pages load the generated copy.js and programs.js.
+node tools/build-content.mjs >/dev/null && git add copy.js programs.js || exit 1
 node tools/stamp.js >/dev/null && git add index.html mobile.html

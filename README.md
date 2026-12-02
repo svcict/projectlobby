@@ -18,8 +18,8 @@ Plain HTML/CSS/JS with no build step. It is built from the Claude Design files "
 
 **Shared**
 
-- `copy.js`: interface text (buttons, headings, pillar pages)
-- `programs.js`: every program page's content
+- `data/copy.json` and `data/programs.json`: **all the content** (interface text, pillar text, every program page). Edit these, or use the CMS. `copy.js` and `programs.js` are generated from them (`node tools/build-content.mjs`; the git hook does it) and `shared/content-schema.mjs` checks them
+- `pillar-page.js`: which text goes on which pillar page (logic, not content)
 - `project-view.js`: turns `programs.js` into page sections for both the kiosk and the phone
 
 ## 65th-anniversary edition (the default)

@@ -59,6 +59,11 @@ const server = http.createServer((req, res) => {
     page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) problems.push(`${label}: ${r.status()} ${r.url().replace(base, '')}`); });
   };
 
+  // ---------- Content data ----------
+  section('Content data');
+  try { execFileSync('node', [path.join(__dirname, 'build-content.mjs'), '--check'], { stdio: 'pipe' }); pass('data/*.json is valid and copy.js / programs.js are generated from it'); }
+  catch (e) { fail('content data: ' + String((e.stderr || e.stdout || e.message)).trim().split('\n').slice(0, 6).join(' | ')); }
+
   // ---------- Stamps ----------
   section('Version stamps');
   try { execFileSync('node', [path.join(__dirname, 'stamp.js'), '--check'], { stdio: 'pipe' }); pass('?v= stamps are current'); }
@@ -211,7 +216,7 @@ const server = http.createServer((req, res) => {
 
   // ---------- Unused photos ----------
   section('Housekeeping');
-  const code = ['index.html', 'mobile.html', 'programs.js', 'copy.js', 'app.js', 'mobile.js', 'kiosk.js', 'sw.js', 'styles.css', 'mobile.css', 'project-view.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+  const code = ['index.html', 'mobile.html', 'programs.js', 'copy.js', 'pillar-page.js', 'app.js', 'mobile.js', 'kiosk.js', 'sw.js', 'styles.css', 'mobile.css', 'project-view.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
   const unused = [];
   (function walk(dir) { for (const f of fs.readdirSync(dir)) { const full = path.join(dir, f); fs.statSync(full).isDirectory() ? walk(full) : !code.includes(f) && unused.push(path.relative(root, full)); } })(path.join(root, 'assets'));
   unused.length ? warn(`unused files in assets: ${unused.join(', ')}`) : pass('every file in assets is used');
