@@ -131,16 +131,16 @@
 
   // ---------- Pillar motifs: a touch on a card blooms its shape ----------
   // The logo's five motifs, one per pillar (also drawn on the cards in index.html).
-  const SHAPE_OF = { community: ['dots', 'o'], arts: ['arcs', 'o'], leadership: ['star', 'b'], bigbets: ['tri', 'o'], ccv: ['bars', 'o'] };
+  const SHAPE_OF = { community: 'dots', arts: 'arcs', leadership: 'star', bigbets: 'tri', ccv: 'bars' };
   function burst(pillar, clientX, clientY) {
-    const sh = SHAPE_OF[pillar];
-    if (!sh || reducedMotion()) return;
+    const shape = SHAPE_OF[pillar];
+    if (!shape || reducedMotion()) return;
     const r = stage.getBoundingClientRect();
     const el = document.createElement('div');
-    el.className = `tap-burst shape--${sh[1]}`;
+    el.className = 'tap-burst';
     el.style.left = `${(clientX - r.left) / state.scale}px`;
     el.style.top = `${(clientY - r.top) / state.scale}px`;
-    el.innerHTML = `<svg viewBox="0 0 560 560"><use href="#shape-${sh[0]}"/></svg>`;
+    el.innerHTML = `<img src="assets/motif-${shape}.webp" alt="" draggable="false">`;
     el.addEventListener('animationend', () => el.remove());
     stage.appendChild(el);
   }
