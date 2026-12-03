@@ -1,0 +1,786 @@
+/* Ayala Foundation phone page. A single column up to 480px wide; on larger
+   screens it sits centred on a pale blue background. */
+
+/* Schibsted Grotesk (SIL Open Font License), stored with the site so the
+   kiosk keeps its typeface without an internet connection. One variable file
+   per character set covers every weight from 400 to 800. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('assets/fonts/schibsted-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('assets/fonts/schibsted-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --blue: #0322B1;
+  --blue-dark: #073D7A;
+  --navy: #041F3F;
+  --orange: #F0781E;
+  --ink: #1C3557;
+  --ink-soft: #3D5A80;
+  --tint: #EAF1FA;
+  --line: rgba(3, 34, 177, 0.15);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html, body { margin: 0; background: #DCE6F2; -webkit-tap-highlight-color: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { a:hover { color: var(--blue-dark); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-property: opacity, background-color, color !important; }
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: 'Schibsted Grotesk', sans-serif;
+  color: var(--ink);
+}
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 40px rgba(4, 31, 63, 0.12);
+  /* Screens slide in 12px sideways; clip (not hidden) keeps the sticky bars. */
+  overflow-x: clip;
+}
+
+.u {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.press { transition: transform 160ms var(--ease-out); }
+.press:active { transform: scale(0.98); }
+
+/* Keyboard focus: a blue ring just outside the control. Touch never shows it. */
+.u:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+.slot { position: absolute; inset: 0; overflow: hidden; }
+.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.slot--contain img { object-fit: contain; }
+.slot.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  background: rgba(127, 127, 127, 0.12);
+  font: 500 14px/1.3 system-ui, sans-serif;
+  opacity: 0.75;
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--top-h, 64px);
+  padding: 0 12px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 0 rgba(3, 34, 177, 0.12);
+}
+.top__back {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top__back:active { transform: scale(0.92); }
+.top__title {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Small phones: a smaller header title. */
+@media (max-width: 360px) {
+  .top__title { font-size: 16px; padding-left: 4px; }
+}
+
+/* ---------- Shared blocks ---------- */
+
+.view { flex: 1; display: flex; flex-direction: column; }
+
+.m-hero { position: relative; background: var(--blue-dark); }
+.m-hero--wide { aspect-ratio: 16 / 10; }
+
+.m-band {
+  padding: 24px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--blue);
+  color: #FFFFFF;
+  border-top: 6px solid var(--orange);
+}
+.m-eyebrow { font-size: 15px; font-weight: 600; }
+.m-title { margin: 0; font-size: 38px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.m-band__body { margin: 0; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.m-band__lead { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+
+.m-content { padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 32px; }
+.m-group { display: flex; flex-direction: column; gap: 12px; }
+.m-h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; color: var(--blue); }
+.m-text { margin: 0; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.m-stack { display: flex; flex-direction: column; gap: 14px; }
+
+.m-go {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- Home ---------- */
+
+.view--home { padding: 28px 20px 32px; gap: 20px; }
+.m-logo { height: 120px; position: relative; }
+/* Over the bottom of the photo, white on a navy fade so it reads on every
+   photo, as on the lobby screen. The pillar name and dots sit at the top. */
+.m-tagline {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 120px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: linear-gradient(to top, rgba(4, 31, 63, 0.88) 0%, rgba(4, 31, 63, 0.55) 50%, rgba(4, 31, 63, 0) 100%);
+  color: #FFFFFF;
+  pointer-events: none;
+}
+.m-tagline__title { margin: 0; font-size: 24px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+.m-tagline__line { margin: 0; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.m-slides {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--blue-dark);
+  text-decoration: none;
+}
+.m-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1000ms ease, transform 1000ms linear;
+}
+.m-slide.is-on {
+  opacity: 1;
+  transform: scale(1.06);
+  transition: opacity 1000ms ease, transform 8000ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-slide.is-on { transform: scale(1); }
+}
+.m-slides__foot {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.m-slides__name {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.m-dots { display: flex; gap: 6px; }
+.m-dot { width: 20px; height: 4px; border-radius: 2px; background: #FFFFFF; opacity: 0.45; transition: opacity 300ms ease; }
+.m-dot.is-on { opacity: 1; }
+.m-cta {
+  height: 64px;
+  padding: 0 12px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--orange);
+  border-radius: 6px;
+}
+.m-cta:active { transform: scale(0.97); }
+.m-cta__label { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+.m-cta__go {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Our programs ---------- */
+
+.view--programs { padding: 24px 20px 40px; gap: 20px; }
+.m-head { display: flex; flex-direction: column; gap: 10px; }
+.m-accent { width: 48px; height: 6px; background: var(--orange); }
+.m-h1 { margin: 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: var(--blue); }
+.m-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(3, 34, 177, 0.16), 0 6px 18px rgba(4, 31, 63, 0.08);
+}
+.m-card__media { position: relative; aspect-ratio: 16 / 10; background: var(--blue-dark); }
+.m-card__body {
+  padding: 16px 18px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 4px solid var(--orange);
+}
+.m-card__text { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.m-card__name { font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--blue); }
+.m-card__desc { font-size: 15px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+
+/* ---------- Program page ---------- */
+
+.m-project {
+  min-height: 76px;
+  padding: 14px 14px 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(3, 34, 177, 0.18), 0 4px 12px rgba(4, 31, 63, 0.06);
+}
+.m-project__text { display: flex; flex-direction: column; gap: 4px; }
+.m-project__name { font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--blue); }
+.m-project__sub { font-size: 14px; color: var(--ink-soft); }
+
+.m-tiles {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -20px;
+  padding: 0 20px 6px;
+  scroll-padding: 0 20px;
+}
+.m-tile {
+  flex: none;
+  width: 220px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--blue);
+}
+.m-tile:active { transform: scale(0.97); }
+.m-tile__media { position: relative; aspect-ratio: 16 / 9; }
+.m-tile__name {
+  min-height: 60px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  border-top: 4px solid var(--orange);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+/* ---------- Project page (data from projects.js) ---------- */
+
+.m-title--project { font-size: 36px; line-height: 1.02; }
+.m-content--project { padding-top: 24px; gap: 36px; }
+.m-sections { display: flex; flex-direction: column; gap: 36px; }
+
+/* Tabs, as on the kiosk. Sticky just below the 64px header. */
+.m-tabs {
+  position: sticky;
+  top: var(--top-h, 64px);
+  z-index: 5;
+  margin: -12px -20px -16px;
+  padding: 12px 20px;
+  background: #FFFFFF;
+}
+.m-tabs__bar {
+  position: relative;
+  min-height: 52px;
+  display: flex;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.m-tabs__pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 4px;
+  background: var(--blue);
+  transition: transform 240ms var(--ease-in-out), width 240ms var(--ease-in-out);
+}
+/* Each tab is as wide as its label plus an equal share of the spare room.
+   is-nowrap (set in mobile.js) keeps a label on one line; when the tabs don't
+   fit, mobile.js lets only the widest wrap. */
+.m-tabs__tab {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--blue);
+  transition: color 200ms ease;
+}
+.m-tabs__tab[aria-selected="true"] { color: #FFFFFF; }
+.m-tabs__tab.is-nowrap { min-width: auto; white-space: nowrap; }
+.m-section { display: flex; flex-direction: column; gap: 14px; }
+.m-projects { display: flex; flex-direction: column; gap: 12px; }
+
+.pj-h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; color: var(--blue); }
+
+.pj-pillars { display: flex; flex-direction: column; }
+.pj-sub + .pj-sub { margin-top: -4px; }
+.pj-sub { margin: 8px 0 12px; font-size: 16px; line-height: 1.5; }
+.pj-pillar {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.pj-pillar__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pj-pillar__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pj-pillar__title {
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: var(--orange);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.pj-pillar__body { font-size: 15px; line-height: 1.5; }
+.pj-note { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--blue); }
+
+.pj-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.pj-stat {
+  background: var(--blue);
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #FFFFFF;
+}
+.pj-stat__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* No tabular-nums: it spaces out the comma in "92,833". */
+/* Scales down on the narrowest phones so six-digit figures stay inside the card. */
+.pj-stat__value { font-size: clamp(24px, 8vw, 32px); line-height: 1; font-weight: 800; }
+.pj-stat__label { font-size: 14px; line-height: 1.4; overflow-wrap: break-word; hyphens: auto; }
+.pj-statblock { display: flex; flex-direction: column; gap: 14px; }
+/* An odd last figure spans the row instead of leaving an empty slot. */
+.pj-stats > .pj-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pj-quote { margin: 0; background: var(--tint); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.pj-quote blockquote { margin: 0; font-size: 15px; line-height: 1.55; font-style: italic; }
+.pj-quote blockquote p { margin: 0; }
+.pj-quote blockquote p + p { margin-top: 8px; }
+.pj-quote blockquote p:first-child::before { content: '\201C'; }
+.pj-quote blockquote p:last-child::after { content: '\201D'; }
+.pj-quote figcaption { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--blue); }
+.pj-quote__photo { width: 44px; height: 44px; flex: none; border-radius: 10px; object-fit: cover; }
+
+.pj-about { display: flex; flex-direction: column; }
+.pj-about__row { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.pj-about__logo { width: 140px; height: auto; display: block; }
+.pj-about__text { display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; }
+.pj-about__text p { margin: 0; }
+.pj-highlight--lead { margin: 10px 0 12px; }
+.pj-statblock__sub { margin: 0; font-size: 15px; line-height: 1.5; }
+
+.pj-list { display: flex; flex-direction: column; }
+.pj-list__intro { margin: 0 0 10px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--blue); }
+.pj-list__items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pj-list__items li {
+  position: relative;
+  padding: 12px 14px 12px 32px;
+  background: var(--tint);
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pj-list__items li::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+/* Results read top to bottom on a phone. */
+.pj-results, .pj-results__main, .pj-results__side { display: flex; flex-direction: column; gap: 14px; }
+.pj-results__where { display: flex; flex-direction: column; gap: 6px; }
+.pj-results__label { font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+.pj-statgroups { display: flex; flex-direction: column; gap: 28px; }
+.pj-statgroups .pj-results__label { font-size: 17px; font-weight: 700; color: var(--blue); }
+.pj-results__place { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; color: var(--blue); }
+.pj-bigstat {
+  background: var(--blue);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #FFFFFF;
+}
+.pj-bigstat__value { font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+.pj-bigstat__text { font-size: 17px; line-height: 1.35; font-weight: 600; }
+.pj-bigstat__note { font-size: 14px; }
+.pj-results__callout { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600; color: var(--blue); }
+.pj-chart {
+  background: var(--tint);
+  border-radius: 6px;
+  padding: 16px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pj-chart__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.pj-chart__key { display: flex; align-items: center; gap: 8px; }
+.pj-chart__swatch { width: 14px; height: 14px; border-radius: 2px; }
+.pj-chart__plot { aspect-ratio: 520 / 300; }
+.pj-chart__plot svg { width: 100%; height: 100%; display: block; }
+.pj-chart__axis {
+  display: grid;
+  grid-template-columns: 11.5% 42.3% 42.3% 3.9%;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.pj-highlight {
+  background: var(--orange);
+  border-radius: 6px;
+  padding: 16px 18px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.pj-packages, .pj-packages__grid { display: flex; flex-direction: column; gap: 14px; }
+.pj-package {
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 0 0 2px rgba(3, 34, 177, 0.25);
+}
+.pj-package--dark { background: var(--blue); color: #FFFFFF; box-shadow: none; }
+.pj-package__tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: var(--orange);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pj-package__title { font-size: 22px; line-height: 1.15; font-weight: 800; color: var(--blue); }
+.pj-package__price { margin-top: -4px; font-size: 22px; line-height: 1.15; font-weight: 800; color: var(--orange); }
+.pj-packages__note { margin: 0; font-size: 14px; color: var(--ink-soft); text-align: right; }
+.pj-package__label { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.pj-package--dark .pj-package__title, .pj-package--dark .pj-package__label { color: #FFFFFF; }
+.pj-package__list { display: flex; flex-direction: column; gap: 12px; }
+.pj-package__item { display: flex; gap: 10px; font-size: 16px; line-height: 1.4; }
+.pj-package__item > svg { margin-top: 1px; }
+.pj-package__impact {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--blue);
+}
+.pj-package--dark .pj-package__impact { border-top-color: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
+.pj-package__foot { font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.pj-package--dark .pj-package__foot { color: #FFFFFF; }
+
+/* Icon and title share a row; the links sit below at full width. */
+.pj-contact {
+  background: var(--tint);
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+.pj-contact__text { display: contents; }
+.pj-contact__icon {
+  grid-column: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px rgba(3, 34, 177, 0.15);
+}
+.pj-contact__title { grid-column: 2; font-size: 19px; font-weight: 700; color: var(--blue); }
+.pj-contact__lines { grid-column: 1 / -1; display: flex; flex-direction: column; }
+/* No title (pillar pages): the links sit beside the icon when the email fits
+   on one line there; on narrower phones the icon steps aside so it never breaks. */
+.pj-contact:not(:has(.pj-contact__title)) { container-type: inline-size; }
+.pj-contact:not(:has(.pj-contact__title)) .pj-contact__icon { display: none; }
+@container (min-width: 340px) {
+  .pj-contact:not(:has(.pj-contact__title)) .pj-contact__lines { grid-column: 2; }
+  .pj-contact:not(:has(.pj-contact__title)) .pj-contact__icon { display: flex; }
+}
+.pj-contact__link { font-size: 16px; font-weight: 600; min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; }
+.pj-bullets { margin: 0; padding-left: 1.2em; }
+/* Short phones: a squarer photo keeps Explore our pillars on the first screen. */
+@media (max-height: 700px) { .m-slides { aspect-ratio: 1 / 1; } }
+/* Strategic pillar (orange) or Big bet (blue) above each pillar card's name. */
+.m-tag { align-self: flex-start; padding: 3px 9px; border-radius: 4px; background: var(--orange); color: #FFFFFF; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.m-tag--bet { background: var(--blue); }
+/* Supported by: dashed like the diagram's supporting layer, under the cards. */
+.m-support { padding: 16px 16px 16px 18px; display: flex; align-items: center; gap: 12px; border: 2px dashed rgba(3, 34, 177, 0.35); border-radius: 8px; background: var(--tint); color: var(--ink); text-decoration: none; }
+.m-support__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.m-support__label { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.m-support__name { font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--blue); }
+.m-support__line { font-size: 14px; line-height: 1.45; }
+/* "Saved from the Ayala Foundation lobby": a small confirmation at the bottom
+   of the sheet, rising in once after a QR scan. */
+.m-saved {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(calc(100% - 32px), 448px);
+  padding: 10px 8px 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(4, 31, 63, 0.3);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+.m-saved.is-on { opacity: 1; transform: translate(-50%, 0); }
+.m-saved__icon { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; }
+.m-saved__text { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.m-saved__close { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.8); }
+@media (prefers-reduced-motion: reduce) { .m-saved, .m-saved.is-on { transform: translate(-50%, 0); } }
+/* The Volunteer Portal link is the point of its note: its own line, 44px to tap. */
+.pj-note a { display: flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* Narrowest phones: tighter figure cards so six-digit values fit. */
+@media (max-width: 340px) {
+  .pj-stat { padding: 14px 12px; }
+  .pj-stat__value { font-size: 22px; }
+}
+
+/* ---------- Wider and shorter screens ---------- */
+
+/* Tablets and landscape phones 720px and wider: a wider sheet, two-column
+   cards and lists, a wider home photo, and a type size that suits the width. */
+@media (min-width: 720px) {
+  .sheet { max-width: 720px; }
+  .m-slides { aspect-ratio: 16 / 10; }
+  .m-tagline__title { font-size: 30px; }
+  .m-tagline__line { font-size: 17px; }
+  .m-hero--wide { aspect-ratio: 16 / 9; }
+  .view--programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 20px; }
+  .view--programs > .m-head, .view--programs > .m-support { grid-column: 1 / -1; }
+  .m-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-projects > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .m-text, .m-band__body, .m-head .m-text { font-size: 17px; max-width: 62ch; }
+  .pj-pillars__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .pj-stat__value { font-size: 40px; }
+}
+@media (min-width: 1000px) {
+  .sheet { max-width: 880px; }
+}
+
+/* Landscape phones: the home screen sits side by side, and the sticky header
+   is shorter, so more of the screen is content. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --top-h: 52px; }
+  .sheet { max-width: 880px; }
+  .view--home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto; column-gap: 24px; row-gap: 16px; align-content: center; align-items: center; padding: 16px 24px; }
+  .view--home > .m-logo { grid-column: 1; grid-row: 1; height: 96px; }
+  .view--home > .m-cta { grid-column: 1; grid-row: 2; }
+  .view--home > .m-slides { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 4 / 3; }
+  .m-tagline__title { font-size: 22px; }
+  .m-tagline__line { font-size: 14px; }
+  .m-hero--wide { aspect-ratio: 16 / 9; max-height: 60vh; }
+}
+
+/* The narrowest phones (320px, e.g. iPhone SE 1st generation): a smaller
+   tagline so it stays below the pillar name on the square home photo, and the
+   email address on one line. */
+@media (max-width: 340px) {
+  .m-tagline { padding-top: 90px; }
+  .m-tagline__title { font-size: 19px; }
+  .m-tagline__line { font-size: 13px; line-height: 1.4; }
+  .pj-contact__link { font-size: 14px; }
+}
+
+/* Cycle diagram: stacked on the phone, a looping arrow between nodes. */
+.pj-cycle__arrows { display: none; }
+.pj-cycle__map { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.pj-cycle__node { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 8px; }
+.pj-cycle__node + .pj-cycle__node::before { content: '\21C5'; order: -2; margin-bottom: 8px; font-size: 24px; line-height: 1; color: #0322B1; }
+.pj-cycle__icons { display: flex; gap: 10px; margin-bottom: 8px; }
+.pj-cycle__body { font-size: 15px; line-height: 1.5; }
+.pj-cycle__title { margin-bottom: 6px; font-size: 18px; font-weight: 700; color: #0322B1; }
+.pj-cycle__icons { order: -1; }
+
+/* ---------- 65th-anniversary landing (phone) ---------- */
+
+/* Home is one full screen: the pillar photos (the old slideshow) fill it, blurred
+   and washed with white, and the pulsing 65 logo sits on top. The whole photo
+   area is the link to Our pillars; the logo layer lets taps through. */
+.view--home { padding: 0; gap: 0; position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.view--home .m-slides { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; z-index: 0; }
+.view--home .m-slide { filter: blur(6px); }
+.view--home .m-slides::after { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.45); }
+.view--home .m-tagline, .view--home .m-slides__foot { display: none; }
+.m-landing { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 24px 20px 72px; pointer-events: none; }
+.m-landing__logo { --logo: min(72vw, 320px); position: relative; width: var(--logo); height: var(--logo); }
+.m-landing__mark, .m-badge { position: relative; display: block; border-radius: 50%; background: #FFFFFF; overflow: hidden; }
+.m-landing__mark { position: absolute; inset: 0; box-shadow: 0 16px 44px rgba(4, 31, 63, 0.25); }
+.m-piece { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.m-landing__pulse { position: absolute; inset: 0; }
+.m-shape { position: absolute; left: 50%; top: 50%; width: 78%; height: 78%; object-fit: contain; opacity: 0; transform: translate(-50%, -50%); }
+.m-shine {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 38%; opacity: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-130%) skewX(-18deg);
+}
+.m-landing__hint { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.12em; color: var(--blue); }
+
+/* The logo builds in each time Home shows, then swells slowly; the logo's own
+   motifs spread out behind it, a light sweep crosses it, and the hint fades. */
+@keyframes m-from-left { from { transform: translateX(-26%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-from-top { from { transform: translateY(-14%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-from-bottom { from { transform: translateY(14%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes m-shape { 0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0; } 4% { opacity: 0.8; } 20%, 100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
+@keyframes m-shine { 0% { transform: translateX(-130%) skewX(-18deg); opacity: 1; } 28%, 100% { transform: translateX(330%) skewX(-18deg); opacity: 1; } }
+@keyframes m-hint { 0%, 100% { opacity: 1; } 50% { opacity: 0.04; } }
+.m-piece { animation: 2000ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.m-landing .m-piece--blue { animation-name: m-from-left; }
+.m-landing .m-piece--top { animation-name: m-from-top; animation-delay: 500ms; }
+.m-landing .m-piece--bottom { animation-name: m-from-bottom; animation-delay: 1000ms; }
+.m-landing__mark { animation: m-swell 3.6s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+.m-shape { animation: m-shape 7.2s cubic-bezier(0.23, 1, 0.32, 1) infinite; animation-delay: calc(var(--i) * 1.44s); }
+.m-shine { animation: m-shine 7.2s ease-in-out 3.8s infinite; }
+.m-landing__hint { animation: m-hint 4.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.m-badge .m-piece { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .m-piece, .m-landing__mark, .m-shape, .m-shine, .m-landing__hint { animation: none; }
+  .m-landing__hint { opacity: 1; }
+}
+
+/* Our pillars: the small 65 badge goes back to the pulse. */
+.m-badge { width: 72px; height: 72px; flex: none; box-shadow: 0 6px 18px rgba(4, 31, 63, 0.18); margin-bottom: 6px; }
+.m-badge:active { transform: scale(0.97); }
+
+/* A pillar's motif (cut from the logo) sits on the orange rule under the photo. */
+.m-band { position: relative; }
+.m-motif {
+  position: absolute; z-index: 2; right: 20px; top: -42px; width: 84px; height: 84px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 6px 18px rgba(4, 31, 63, 0.28); display: flex; align-items: center; justify-content: center;
+}
+.m-motif img { width: 54px; height: 54px; object-fit: contain; display: block; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .view--home { display: flex; padding: 0; }
+  .view--home .m-slides { aspect-ratio: auto; }
+  .m-landing { gap: 16px; padding: 12px 20px 28px; }
+  .m-landing__logo { --logo: min(56vh, 240px); }
+  .m-landing__hint { font-size: 14px; }
+}

@@ -1,6 +1,6 @@
 # Lobby CMS
 
-An editing app for the kiosk and phone page, so staff can change the words, figures, photos and programs at any time, without GitHub accounts and without a developer.
+An editing app for the kiosk and phone page, so staff can change the words, figures, photos and programs at any time, without a developer. It can run straight from the GitHub page (editors use their own GitHub token) or, if editors should not need GitHub accounts, through a small Cloudflare service (emailed sign-in code).
 
 ```
 staff browser ──▶ Cloudflare Worker (this folder) ──▶ GitHub repository ──▶ GitHub Pages ──▶ kiosk (every ~5 min) and phones
@@ -11,6 +11,36 @@ staff browser ──▶ Cloudflare Worker (this folder) ──▶ GitHub reposit
 - **Editing app** (`admin/`, React): forms for the home text, each pillar, each program and each of its tabs, with a live phone preview, photo upload, a "what is wrong" list, and history.
 - **Service** (`worker/`): signs people in, refuses content that would break a screen (`../shared/content-schema.mjs`, the same check the website's build uses), and saves to GitHub in a single commit. Staff never see GitHub.
 - **Content** lives in `../data/copy.json` and `../data/programs.json`; `copy.js` and `programs.js` are generated from them (by the service on every save, by `node tools/build-content.mjs` by hand).
+
+## Two ways to run it
+
+| | **GitHub only** (what you chose) | **Cloudflare service** |
+|---|---|---|
+| Where the editing app lives | your GitHub page, `/admin/` | a Cloudflare Worker |
+| Editors need | a free GitHub account with write access, and their own access token | only an email address (emailed sign-in code) |
+| Extra hosting | none | a free Cloudflare account, about 30 minutes of setup |
+| What an editor's access can do | anything in the repository (the CMS only writes content, but the token is not limited to that) | only edit content and add photos |
+| Build the app with | `npm run build:github` (writes `../admin/`) | `npm run build` (writes `dist/`) |
+
+Both run the same checks and make the same single commit per save (`core/cms-core.mjs`).
+
+## GitHub-only mode: set up and use
+
+**One-off (an owner of the repository):**
+1. Give each editor a free GitHub account, and add them to the repository (Settings → Collaborators, or an organisation team) with **Write** access. Turn on two-factor sign-in for them (GitHub → Settings → Password and authentication).
+2. Build and publish the app: `cd cms && npm install && npm run build:github`, then commit the new `admin/` folder and push. It appears at `https://svcict.github.io/projectlobby/admin/` a minute later. Do this again only when the app itself changes.
+
+**Each editor, once (and again when the token expires):**
+1. Open the page. It explains how to create a *fine-grained token*: only the website repository, **Contents: Read and write**, with an expiry.
+2. Paste the token, press *Sign in*. It is kept for this browser tab only, unless "Remember it on this computer" is ticked.
+3. Edit, then press *Save and publish*. The kiosk updates within about 5 minutes.
+
+**Things to know:**
+- Anyone can open the page and see the sign-in box, but it does nothing without a token that has write access.
+- A token is as powerful as the account that made it, limited to this repository. Treat it like a password: short expiry, never pasted anywhere else, revoke it (GitHub → Settings → Developer settings) if a computer is lost.
+- The page shares the web address `svcict.github.io` with the organisation's other GitHub Pages sites. Do not tick "Remember it on this computer" on a shared computer, and keep scripts from other sites off this repository.
+- Commits are credited to the editor's GitHub name, so the history shows who changed what.
+- Because write access to the repository is write access to everything, consider turning on two-factor sign-in for all editors and keeping the list short (this is the first point of `security_best_practices_report.md`).
 
 ## What editors can change
 
@@ -29,7 +59,7 @@ node test/serve-fake.mjs        # then open http://127.0.0.1:8790/
 
 This runs the real app and service against an in-memory pretend repository, signed in as a pretend editor. Nothing real is touched.
 
-## Put it online (one-off, about 30 minutes)
+## Cloudflare service: put it online (one-off, about 30 minutes)
 
 You need: a free [Cloudflare](https://dash.cloudflare.com) account, someone who can create a GitHub token for the repository, and the list of staff email addresses.
 
@@ -62,4 +92,4 @@ Adding or removing an editor is only a change to the Access policy; nothing else
 
 ## Tests
 
-`npm test` runs the service against a pretend GitHub and pretend Cloudflare Access: sign-in checks, saving, refusal of bad content, conflicts, uploads, history and restore.
+`npm test` runs both modes against a pretend GitHub (and pretend Cloudflare Access for the service): sign-in checks, saving, refusal of bad content, conflicts, uploads, history and restore.

@@ -73,3 +73,5 @@ fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px
   .side { position: static; max-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
   .main { padding: 16px 16px 140px; } .savebar { flex-wrap: wrap; }
 }
+.linklike { background: none; border: 0; color: #fff; text-decoration: underline; cursor: pointer; padding: 0; }
+.center .card { max-width: 520px; } details { margin-top: 8px; } details ol { padding-left: 20px; display: grid; gap: 6px; } code { background: var(--tint); padding: 1px 5px; border-radius: 4px; }

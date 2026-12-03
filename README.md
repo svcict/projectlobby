@@ -28,7 +28,7 @@ The page opens on Our pillars, blurred, with the 65 years logo (`assets/logo-65-
 
 ## Changing the content: the CMS
 
-Staff edit the content in the CMS (`cms/`, see `cms/README.md`): a sign-in with an emailed code, forms for every pillar and program, a phone preview and a history. Each save is one commit, and the kiosk picks it up within about 5 minutes. Developers can still edit `data/*.json` directly.
+Staff edit the content in the CMS (`cms/`, see `cms/README.md`), published with the site at `/admin/`: forms for every pillar and program, a phone preview, photo upload and a history. Editors sign in with their own GitHub access token (or, with the optional Cloudflare service, an emailed code). Each save is one commit, and the kiosk picks it up within about 5 minutes. Developers can still edit `data/*.json` directly.
 
 ## Pillars and programs
 

@@ -28,7 +28,7 @@ export function fakeGithub({ extraFiles = {} } = {}) {
   const addTree = (list) => { const sha = sha1('tree' + JSON.stringify(list)); trees.set(sha, list); return sha; };
   const addCommit = (c) => { const sha = sha1('commit' + JSON.stringify(c) + commits.size); commits.set(sha, { ...c, sha }); return sha; };
   const first = addCommit({ tree: addTree(entries), parents: [], message: 'Initial', author: { name: 'dev', date: '2026-01-01T00:00:00Z' } });
-  const state = { head: first, calls: [] };
+  const state = { head: first, calls: [], login: 'alice', perms: { push: true, admin: false }, rejectToken: false };
 
   const handler = async (url, init = {}) => {
     const u = new URL(url);
@@ -36,6 +36,9 @@ export function fakeGithub({ extraFiles = {} } = {}) {
     const body = init.body ? JSON.parse(init.body) : null;
     state.calls.push(`${method} ${u.pathname}`);
     const reply = (status, data) => ({ ok: status < 400, status, json: async () => data });
+    if (state.rejectToken) return reply(401, { message: 'Bad credentials' });
+    if (u.pathname === '/user') return reply(200, { login: state.login });
+    if (/^\/repos\/[^/]+\/[^/]+$/.test(u.pathname)) return reply(200, { permissions: state.perms });
     const m = u.pathname.match(/^\/repos\/[^/]+\/[^/]+(\/.*)$/);
     if (!m) return reply(404, { message: 'Not Found' });
     const p = m[1];

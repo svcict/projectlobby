@@ -6,6 +6,7 @@ import path from 'node:path';
 // `npm run dev` proxies /api to a local Worker: npx wrangler dev --var INSECURE_DEV_EMAIL:you@example.org ...
 export default defineConfig({
   root: 'admin',
+  base: './',
   plugins: [react()],
   build: { outDir: '../dist', emptyOutDir: true },
   resolve: { alias: { '@shared': path.resolve(__dirname, '../shared') } },

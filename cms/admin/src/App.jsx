@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { PILLARS, PILLAR_LABELS, validateContent } from '@shared/content-schema.mjs';
-import { api } from './api.js';
+import { api, MODE, setBackend } from './api.js';
+import { githubApi } from './github-backend.js';
+import Login from './Login.jsx';
 import { Ctx } from './fields.jsx';
 import { clone, same } from './util.js';
 import CopyView from './CopyView.jsx';
@@ -8,7 +10,15 @@ import PillarView from './PillarView.jsx';
 import ProgramEditor from './ProgramEditor.jsx';
 import HistoryView from './HistoryView.jsx';
 
+const REPO = import.meta.env.VITE_GITHUB_REPO || 'svcict/projectlobby';
+const KEY = 'lobby-cms-token';
+const storedToken = () => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ''; } catch { return ''; } };
+const forget = () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch { /* storage blocked */ } };
+const siteRoot = () => new URL('..', window.location.href).href.replace(/\/$/, '');
+
 export default function App() {
+  const [token, setToken] = useState(MODE === 'github' ? storedToken() : 'n/a');
+  const [loginProblem, setLoginProblem] = useState('');
   const [boot, setBoot] = useState({ state: 'loading', error: '' });
   const [me, setMe] = useState(null);
   const [saved, setSaved] = useState(null), [draft, setDraft] = useState(null);
@@ -20,14 +30,18 @@ export default function App() {
   const load = useCallback(async () => {
     setBoot({ state: 'loading', error: '' });
     try {
+      if (MODE === 'github') setBackend(githubApi(token, { repo: REPO, siteUrl: siteRoot() }));
       const [who, c] = await Promise.all([api.me(), api.content()]);
       setMe(who); setCommit(c.commit); setAssets(c.assets);
       const data = { copy: c.copy, programs: c.programs };
       setSaved(data); setDraft(clone(data)); setBanner(null);
       setBoot({ state: 'ready', error: '' });
-    } catch (e) { setBoot({ state: 'error', error: e.message, expired: e.expired }); }
-  }, []);
-  useEffect(() => { load(); }, [load]);
+    } catch (e) {
+      if (MODE === 'github' && (e.expired || e.status === 403)) { forget(); setToken(''); setLoginProblem(e.message); return; }
+      setBoot({ state: 'error', error: e.message, expired: e.expired });
+    }
+  }, [token]);
+  useEffect(() => { if (token) load(); }, [load, token]);
 
   const dirty = !!draft && !same(draft, saved);
   useEffect(() => {
@@ -59,6 +73,7 @@ export default function App() {
     } finally { setSaving(false); }
   }
 
+  if (MODE === 'github' && !token) return <Login repo={REPO} problem={loginProblem} onToken={(t, remember) => { try { (remember ? localStorage : sessionStorage).setItem(KEY, t); } catch { /* storage blocked: stays for this visit */ } setLoginProblem(''); setToken(t); }} />;
   if (boot.state === 'loading') return <main className="center"><p>Loading the content…</p></main>;
   if (boot.state === 'error') return <main className="center"><h1>Lobby content</h1><p className="note note--error" role="alert">{boot.error}</p><button className="btn" onClick={() => (boot.expired ? window.location.reload() : load())}>{boot.expired ? 'Sign in again' : 'Try again'}</button></main>;
 
@@ -71,7 +86,7 @@ export default function App() {
       <div className="shell">
         <header className="topbar">
           <strong>Lobby content</strong>
-          <span className="topbar__who">{me.email} · {me.role === 'admin' ? 'administrator' : 'editor'}</span>
+          <span className="topbar__who">{me.email} · {me.role === 'admin' ? 'administrator' : 'editor'}{MODE === 'github' && <> · <button type="button" className="linklike" onClick={() => { if (!dirty || window.confirm('You have unsaved changes. Sign out anyway?')) { forget(); window.location.reload(); } }}>Sign out</button></>}</span>
         </header>
 
         <nav className="side" aria-label="Sections">

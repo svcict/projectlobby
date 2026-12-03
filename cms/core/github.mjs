@@ -1,5 +1,5 @@
-// Saves files to the GitHub repository through its Git Data API, in ONE commit, with a
-// token that only this service holds, so editors never need a GitHub account.
+// Saves files to the GitHub repository through its Git Data API, in ONE commit. Used by the
+// Cloudflare service (with its own token) and by the browser (with the editor's token).
 const API = 'https://api.github.com';
 
 export class Repo {
@@ -14,6 +14,7 @@ export class Repo {
       body: body ? JSON.stringify(body) : undefined
     });
     const json = await res.json().catch(() => ({}));
+    if (res.status === 401) throw Object.assign(new Error('GitHub did not accept the access token (it may have expired or been revoked).'), { status: 502, badToken: true });
     if (!res.ok) throw Object.assign(new Error(`GitHub ${res.status}: ${json.message || 'error'}`), { status: res.status === 409 || res.status === 422 ? 409 : 502 });
     return json;
   }

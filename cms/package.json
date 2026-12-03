@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test test/api.test.mjs",
+    "test": "node --test test/api.test.mjs test/github-mode.test.mjs",
     "deploy": "vite build && wrangler deploy",
     "prebuild": "node scripts/copy-preview.mjs",
-    "predev": "node scripts/copy-preview.mjs"
+    "predev": "node scripts/copy-preview.mjs",
+    "build:github": "VITE_BACKEND=github vite build --outDir ../../admin --emptyOutDir",
+    "prebuild:github": "node scripts/copy-preview.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

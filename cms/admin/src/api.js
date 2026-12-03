@@ -9,14 +9,22 @@ async function call(method, path, body) {
   if (!res.ok) throw Object.assign(new Error(data.error || `Something went wrong (${res.status}).`), { status: res.status, data });
   return data;
 }
-export const api = {
-  me: () => call('GET', '/api/me'),
-  content: () => call('GET', '/api/content'),
-  save: (body) => call('PUT', '/api/content', body),
-  upload: (filename, base64) => call('POST', '/api/upload', { filename, base64 }),
-  history: () => call('GET', '/api/history'),
-  restore: (sha) => call('POST', '/api/restore', { sha })
-};
+// Two ways to save: through the Cloudflare service (default), or straight to GitHub from the
+// browser (`npm run build:github`, signed in with the editor's own token).
+export const MODE = import.meta.env.VITE_BACKEND === 'github' ? 'github' : 'service';
+let impl = null;
+export const setBackend = (b) => { impl = b; };
+const use = (name) => (...a) => impl[name](...a);
+export const api = MODE === 'github'
+  ? { me: use('me'), content: use('content'), save: use('save'), upload: use('upload'), history: use('history'), restore: use('restore') }
+  : {
+      me: () => call('GET', '/api/me'),
+      content: () => call('GET', '/api/content'),
+      save: (body) => call('PUT', '/api/content', body),
+      upload: (filename, base64) => call('POST', '/api/upload', { filename, base64 }),
+      history: () => call('GET', '/api/history'),
+      restore: (sha) => call('POST', '/api/restore', { sha })
+    };
 
 // A photo chosen from the computer, as base64 (after a size check).
 export function readPhoto(file) {
