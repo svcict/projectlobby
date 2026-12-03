@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test test/",
-    "deploy": "vite build && wrangler deploy"
+    "test": "node --test test/api.test.mjs",
+    "deploy": "vite build && wrangler deploy",
+    "prebuild": "node scripts/copy-preview.mjs",
+    "predev": "node scripts/copy-preview.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
