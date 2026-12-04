@@ -1136,7 +1136,8 @@ img { -webkit-user-drag: none; user-select: none; }
 .screen--impact { z-index: 3; background: #FFFFFF; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); cursor: pointer; }
 .impact { position: relative; grid-row: 1; grid-column: 1; overflow: hidden; }
 .impact__scene { position: absolute; inset: 0; display: grid; grid-template-columns: 1040px minmax(0, 1fr); opacity: 0; pointer-events: none; transition: opacity 700ms var(--ease-out); }
-.impact__scene.is-on { opacity: 1; pointer-events: auto; }
+.impact__scene.is-on { opacity: 1; }
+.screen--impact.is-active .impact__scene.is-on { pointer-events: auto; }   /* only while the scenes are showing: a hidden scene must never sit over the cards */
 .impact__media { position: relative; overflow: hidden; background: var(--blue-dark, #073D7A); }
 .impact__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 9000ms linear; }
 .impact__scene.is-on .impact__photo { transform: scale(1.07); }

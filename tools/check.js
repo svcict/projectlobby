@@ -126,6 +126,8 @@ const server = http.createServer((req, res) => {
       await tapAt(d, '.impact__go'); await d.waitForTimeout(1200);
       const m2 = await d.evaluate(() => document.getElementById('landing').dataset.mode + '/' + document.querySelector('.screen--programs').classList.contains('is-active'));
       m2 === 'badge/true' ? pass('Explore our pillars opens Our pillars with the logo as a badge') : fail(`after Explore: ${m2}`);
+      const cover = await d.evaluate(() => { const e = document.elementFromPoint(960, 540); return e && e.closest('.screen--impact') ? 'impact' : 'ok'; });
+      cover === 'ok' ? pass('after the impact scenes, nothing invisible covers the pillar cards') : fail('the hidden impact scene still covers the pillar cards');
       await d.mouse.click(164, 140); await d.waitForTimeout(1200);
       (await d.evaluate(() => document.getElementById('landing').dataset.mode)) === 'hero' ? pass('touching the badge returns to the pulse') : fail('touching the badge did not return to the pulse');
       // Each shape on the closing scene opens its own pillar.

@@ -544,7 +544,7 @@
     showImpact(0);
   }
   const nextImpact = () => showImpact(impactIdx + 1);
-  function stopImpact() { delete stage.dataset.impactFinale; clearTimeout(impactTimer); $$('.impact__num', impactEl).forEach((n) => cancelAnimationFrame(n._raf)); impactIdx = -1; }
+  function stopImpact() { delete stage.dataset.impactFinale; $$('.impact__scene', impactEl).forEach((s) => s.classList.remove('is-on')); clearTimeout(impactTimer); $$('.impact__num', impactEl).forEach((n) => cancelAnimationFrame(n._raf)); impactIdx = -1; }
   function endImpact() { stopImpact(); startExplore(); }
 
   const ACTIONS = {
