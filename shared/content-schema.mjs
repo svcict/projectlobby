@@ -28,7 +28,7 @@ const IMAGE = /^assets\/[A-Za-z0-9._\-\/]+\.(jpe?g|png|webp|svg)$/i;
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const str = (v) => typeof v === 'string' && v.trim() !== '';
 
-export function validateContent({ programs, copy }, { fileExists } = {}) {
+export function validateContent({ programs, copy, impact }, { fileExists } = {}) {
   const errors = [], warnings = [];
   const err = (path, msg) => errors.push({ path, msg });
   const warn = (path, msg) => warnings.push({ path, msg });
@@ -58,6 +58,29 @@ export function validateContent({ programs, copy }, { fileExists } = {}) {
     for (const k of COPY_KEYS) if (!str(copy[k])) err(`copy.${k}`, 'is empty or missing');
     for (const [k, v] of Object.entries(copy)) if (typeof v !== 'string') err(`copy.${k}`, 'must be text');
     for (const k of ['d0', 'd1', 'd2', 'd3', 'pillarsIntro']) if (typeof copy[k] === 'string' && copy[k].length > 520) warn(`copy.${k}`, `is long (${copy[k].length} characters); it may not fit its card`);
+  }
+
+  // ---------- The 65-year impact scene (optional: older callers omit it) ----------
+  if (impact !== undefined) {
+    if (!isObj(impact)) err('impact', 'the impact scene is missing');
+    else {
+      text(impact.title, 'impact.title', { max: 60, label: 'title' });
+      const scenes = list(impact.scenes, 'impact.scenes', { min: 1, label: 'scenes' });
+      if (scenes.length > 6) warn('impact.scenes', `has ${scenes.length} scenes; each takes about 7 seconds, so a visitor sees a long wait`);
+      scenes.forEach((sc, i) => {
+        const at = `impact.scenes[${i}]`;
+        if (!isObj(sc)) { err(at, 'is not a scene'); return; }
+        text(sc.value, `${at}.value`, { max: 12, label: 'figure' });
+        text(sc.label, `${at}.label`, { max: 120, label: 'caption' });
+        image(sc.photo, `${at}.photo`);
+        if (sc.photos != null) { const ph = list(sc.photos, `${at}.photos`, { label: 'photos' }); if (ph.length > 4) err(`${at}.photos`, 'a scene shows at most 4 photos'); ph.forEach((p, k) => image(p, `${at}.photos[${k}]`, true)); }
+        if (!sc.photo && !(Array.isArray(sc.photos) && sc.photos.length)) err(at, 'needs a photo');
+        text(sc.caption, `${at}.caption`, { max: 90, required: false, label: 'photo caption' });
+        if (sc.quote != null) { if (!isObj(sc.quote)) err(`${at}.quote`, 'quote is not an object'); else { text(sc.quote.text, `${at}.quote.text`, { max: 320, label: 'quote' }); text(sc.quote.by, `${at}.quote.by`, { max: 80, required: false, label: 'name' }); } }
+      });
+      if (!isObj(impact.finale)) err('impact.finale', 'the closing line is missing');
+      else { text(impact.finale.value, 'impact.finale.value', { max: 6, label: 'figure' }); text(impact.finale.label, 'impact.finale.label', { max: 40, label: 'label' }); }
+    }
   }
 
   // ---------- Programs ----------

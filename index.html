@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="redirect.js?v=ce224bf439"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=289a8703d7">
+<link rel="stylesheet" href="styles.css?v=2326b390e7">
 </head>
 <body>
 <!-- One motif from the 65 logo per pillar (cut from the logo by tools/split-motifs-65.py): dots = Community Development, arcs = Arts and Culture, compass star = Leadership Development, triangles = Education, bars = Corporate Citizenship and Volunteerism. -->
@@ -155,6 +155,13 @@
     </div>
   </div>
 
+  <!-- 65 years of impact (default edition): shown after the first tap, built from impact.js. Tap for the next scene. -->
+  <div class="screen screen--impact" data-screen="impact" data-action="impact-next">
+    <div class="impact" id="impact"></div>
+    <button class="u press impact__skip" data-action="impact-skip">Skip</button>
+    <div class="impact__dots" id="impactDots" aria-hidden="true"></div>
+  </div>
+
   <!-- Our pillars -->
   <div class="screen screen--programs" data-screen="programs">
     <section class="programs">
@@ -242,9 +249,10 @@
 </div>
 <script src="copy.js?v=60491306ea"></script>
 <script src="pillar-page.js?v=8aa55cf2d5"></script>
+<script src="impact.js?v=843c4773db"></script>
 <script src="programs.js?v=93998e4c07"></script>
 <script src="project-view.js?v=e59e9c0843"></script>
-<script src="app.js?v=5a8fe4f270"></script>
+<script src="app.js?v=6fae862f53"></script>
 <script src="kiosk.js?v=e1b057246b"></script>
 </body>
 </html>

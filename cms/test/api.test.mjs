@@ -44,7 +44,7 @@ test('GET /api/content returns the content, the commit and the photos on the sit
   assert.ok(c.assets.every((p) => /\.(jpe?g|png|webp|svg|ico)$/i.test(p)), 'only images are listed');
 });
 
-test('saving: one commit, all four files, public history shows no staff email', async () => {
+test('saving: one commit, every changed file, public history shows no staff email', async () => {
   const { call, gh } = await setup();
   const c = await load(call);
   c.copy.homeLine = 'A new line for the home screen.';
@@ -161,4 +161,30 @@ test('GitHub refusing the final step is reported plainly and the site keeps its 
   const res = await call('PUT', '/api/content', { body: { copy: c.copy, programs: c.programs, base: c.commit } });
   assert.equal(res.status, 409); assert.match(res.body.error, /not a fast forward/);
   assert.equal(gh.state.head, before); assert.ok(!gh.fileAtHead('copy.js').includes('This must not go live.'));
+});
+
+test('the 65-year impact scenes are edited and saved like the rest', async () => {
+  const { call, gh } = await setup();
+  const c = await load(call);
+  assert.equal(c.impact.scenes.length, 3); assert.equal(c.impact.scenes[0].value, '4.38M');
+  c.impact.scenes[0].value = '5.1M';
+  const res = await call('PUT', '/api/content', { body: { copy: c.copy, programs: c.programs, impact: c.impact, base: c.commit, note: 'new sales figure' } });
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.match(gh.fileAtHead('data/impact.json'), /5\.1M/); assert.match(gh.fileAtHead('impact.js'), /5\.1M/);
+  assert.ok(gh.fileAtHead('impact.js').startsWith('// The 65 years of impact scene'));
+  // a scene with no photo, a photo that is not on the site, or an empty figure is refused
+  const bad = await load(call);
+  delete bad.impact.scenes[1].photos; bad.impact.scenes[2].photo = 'assets/nope.jpg'; bad.impact.scenes[0].value = '';
+  const refused = await call('PUT', '/api/content', { body: { copy: bad.copy, programs: bad.programs, impact: bad.impact, base: bad.commit } });
+  assert.equal(refused.status, 422);
+  const paths = refused.body.errors.map((e) => e.path);
+  for (const p of ['impact.scenes[0].value', 'impact.scenes[1]', 'impact.scenes[2].photo']) assert.ok(paths.includes(p), `expected an error at ${p}; got ${paths}`);
+});
+
+test('a save from an older editing screen (no impact sent) keeps the impact scenes', async () => {
+  const { call, gh } = await setup();
+  const c = await load(call);
+  c.copy.homeLine = 'Only the home line changed.';
+  assert.equal((await call('PUT', '/api/content', { body: { copy: c.copy, programs: c.programs, base: c.commit } })).status, 200);
+  assert.match(gh.fileAtHead('data/impact.json'), /4\.38M/);
 });

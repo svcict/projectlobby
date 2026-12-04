@@ -1130,3 +1130,62 @@ img { -webkit-user-drag: none; user-select: none; }
 /* Fixed controls and the landing screen never scroll, so a finger that drifts
    while tapping must not be taken as the start of a pan (which cancels the tap). */
 .landing, .landing__scrim, .landing__logo, .track, .programs__cta, .bar, .support, .arrow { touch-action: none; }
+
+/* ---------- 65 years of impact (after the first tap) ---------- */
+
+.screen--impact { z-index: 3; background: #FFFFFF; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); cursor: pointer; }
+.impact { position: relative; grid-row: 1; grid-column: 1; overflow: hidden; }
+.impact__scene { position: absolute; inset: 0; display: grid; grid-template-columns: 1040px minmax(0, 1fr); opacity: 0; pointer-events: none; transition: opacity 700ms var(--ease-out); }
+.impact__scene.is-on { opacity: 1; }
+.impact__media { position: relative; overflow: hidden; background: var(--blue-dark, #073D7A); }
+.impact__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 9000ms linear; }
+.impact__scene.is-on .impact__photo { transform: scale(1.07); }
+.impact__mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+.impact__mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.05); transition: opacity 900ms var(--ease-out), transform 1400ms var(--ease-out); }
+.impact__scene.is-on .impact__mosaic img { opacity: 1; transform: none; }
+.impact__scene.is-on .impact__mosaic img:nth-child(2) { transition-delay: 350ms; }
+.impact__scene.is-on .impact__mosaic img:nth-child(3) { transition-delay: 700ms; }
+.impact__scene.is-on .impact__mosaic img:nth-child(4) { transition-delay: 1050ms; }
+.impact__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 56px 48px; font-size: 28px; font-weight: 600; color: #FFFFFF; background: linear-gradient(to top, rgba(4, 31, 63, 0.8), rgba(4, 31, 63, 0)); }
+.impact__text { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 96px 96px 140px 88px; }
+.impact__eyebrow { font-size: 28px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-ink, #B8530A); }
+.impact__num[data-len="5"] { font-size: 196px; }
+.impact__num[data-len="6"] { font-size: 172px; }
+.impact__num[data-len="7"] { font-size: 156px; }
+.impact__num[data-len="8"] { font-size: 138px; }
+.impact__num { font-size: 230px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--orange); font-variant-numeric: tabular-nums; }
+.impact__label { font-size: 48px; line-height: 1.2; font-weight: 600; color: var(--navy); max-width: 720px; text-wrap: balance; }
+.impact__quote { margin: 12px 0 0; max-width: 720px; display: grid; gap: 14px; }
+.impact__quote p { margin: 0; font-size: 32px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.impact__quote cite { font-style: normal; font-size: 26px; font-weight: 700; color: var(--blue); }
+.impact__quote::before { content: '\201C'; font-size: 140px; line-height: 0.6; font-weight: 800; color: var(--orange); height: 70px; }
+/* The words and figure arrive one after another once the scene is on. */
+.impact__eyebrow, .impact__label, .impact__quote { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.impact__num { opacity: 0; transition: opacity 500ms var(--ease-out); }
+.impact__scene.is-on .impact__eyebrow { opacity: 1; transform: none; transition-delay: 150ms; }
+.impact__scene.is-on .impact__num { opacity: 1; transition-delay: 350ms; }
+.impact__scene.is-on .impact__label { opacity: 1; transform: none; transition-delay: 900ms; }
+.impact__scene.is-on .impact__quote { opacity: 1; transform: none; transition-delay: 2000ms; }
+/* Closing scene: the years, centred. */
+.impact__scene--finale { grid-template-columns: minmax(0, 1fr); background: var(--paper, #F7F9FD); }
+.impact__finale { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; padding-bottom: 60px; }
+.impact__logo { position: relative; width: 660px; height: 660px; margin: -78px 0 -72px; }
+.impact__piece { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.impact__scene.is-on .impact__piece { animation-duration: 2000ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); animation-fill-mode: backwards; }
+.impact__scene.is-on .impact__piece--blue { animation-name: landing-from-left; }
+.impact__scene.is-on .impact__piece--top { animation-name: landing-from-top; animation-delay: 500ms; }
+.impact__scene.is-on .impact__piece--bottom { animation-name: landing-from-bottom; animation-delay: 1000ms; }
+.impact__finale .impact__label { font-size: 64px; max-width: none; color: var(--navy); }
+.impact__chips { display: flex; gap: 28px; margin-top: 16px; }
+.impact__chips span { width: 124px; height: 124px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 10px 28px rgba(4, 31, 63, 0.18); display: flex; align-items: center; justify-content: center; }
+.impact__chips img { width: 78px; height: 78px; object-fit: contain; }
+.impact__go { margin-top: 24px; }
+.impact__skip { position: absolute; z-index: 5; top: 44px; right: 56px; height: 64px; padding: 0 30px; font-size: 26px; font-weight: 600; color: var(--blue); background: rgba(255, 255, 255, 0.92); border-radius: 4px; box-shadow: 0 4px 16px rgba(4, 31, 63, 0.2); }
+.impact__dots { position: absolute; z-index: 5; right: 56px; bottom: 52px; display: flex; gap: 12px; }
+.impact__dots i { width: 44px; height: 6px; border-radius: 3px; background: var(--navy); opacity: 0.25; transition: opacity 400ms; }
+.impact__dots i.is-on { opacity: 1; background: var(--orange); }
+@media (prefers-reduced-motion: reduce) {
+  .impact__scene.is-on .impact__piece { animation: none; }
+  .impact__photo, .impact__mosaic img { transition: opacity 400ms; transform: none !important; }
+  .impact__eyebrow, .impact__label, .impact__quote { transform: none; }
+}

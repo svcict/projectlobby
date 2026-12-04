@@ -10,3 +10,7 @@ export const renderCopyJs = (copy) =>
 export const renderProgramsJs = (programs) =>
   HEAD('Pillars\' programs for the kiosk and the phone page. Both read this file.', 'data/programs.json') +
   `window.KIOSK_PROGRAMS = ${JSON.stringify(programs, null, 2)};\n`;
+
+export const renderImpactJs = (impact) =>
+  HEAD('The 65 years of impact scene shown after the first tap on the kiosk.', 'data/impact.json') +
+  `window.KIOSK_IMPACT = ${JSON.stringify(impact, null, 2)};\n`;

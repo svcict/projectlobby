@@ -22,6 +22,8 @@ export function fakeGithub({ extraFiles = {} } = {}) {
     'data/programs.json': fs.readFileSync(path.join(root, 'data/programs.json'), 'utf8'),
     'copy.js': fs.readFileSync(path.join(root, 'copy.js'), 'utf8'),
     'programs.js': fs.readFileSync(path.join(root, 'programs.js'), 'utf8'),
+    'data/impact.json': fs.readFileSync(path.join(root, 'data/impact.json'), 'utf8'),
+    'impact.js': fs.readFileSync(path.join(root, 'impact.js'), 'utf8'),
     ...extraFiles
   };
   const entries = Object.entries(files).map(([p, text]) => ({ path: p, type: 'blob', mode: '100644', sha: addBlob(b64(text)) }));

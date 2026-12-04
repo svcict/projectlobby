@@ -9,6 +9,7 @@ import CopyView from './CopyView.jsx';
 import PillarView from './PillarView.jsx';
 import ProgramEditor from './ProgramEditor.jsx';
 import HistoryView from './HistoryView.jsx';
+import ImpactView from './ImpactView.jsx';
 
 const REPO = import.meta.env.VITE_GITHUB_REPO || 'svcict/projectlobby';
 const KEY = 'lobby-cms-token';
@@ -33,7 +34,7 @@ export default function App() {
       if (MODE === 'github') setBackend(githubApi(token, { repo: REPO, siteUrl: siteRoot() }));
       const [who, c] = await Promise.all([api.me(), api.content()]);
       setMe(who); setCommit(c.commit); setAssets(c.assets);
-      const data = { copy: c.copy, programs: c.programs };
+      const data = { copy: c.copy, programs: c.programs, impact: c.impact || null };
       setSaved(data); setDraft(clone(data)); setBanner(null);
       setBoot({ state: 'ready', error: '' });
     } catch (e) {
@@ -50,7 +51,7 @@ export default function App() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
 
-  const check = useMemo(() => (draft ? validateContent(draft, { fileExists: (p) => assets.includes(p) }) : { errors: [], warnings: [] }), [draft, assets]);
+  const check = useMemo(() => (draft ? validateContent({ copy: draft.copy, programs: draft.programs, ...(draft.impact ? { impact: draft.impact } : {}) }, { fileExists: (p) => assets.includes(p) }) : { errors: [], warnings: [] }), [draft, assets]);
   const ctx = useMemo(() => ({ errors: check.errors, warnings: check.warnings, assets, siteUrl: (me && me.siteUrl) || '', onUploaded: (p) => setAssets((a) => (a.includes(p) ? a : [...a, p].sort())) }), [check, assets, me]);
 
   const go = (v) => { setView(v); window.scrollTo(0, 0); };
@@ -58,7 +59,7 @@ export default function App() {
   async function save() {
     setSaving(true); setBanner(null);
     try {
-      const out = await api.save({ copy: draft.copy, programs: draft.programs, base: commit, note: note.trim() || 'edit' });
+      const out = await api.save({ copy: draft.copy, programs: draft.programs, ...(draft.impact ? { impact: draft.impact } : {}), base: commit, note: note.trim() || 'edit' });
       if (out.unchanged) setBanner({ kind: 'ok', text: 'Nothing had changed.' });
       else {
         setBanner({ kind: 'ok', text: 'Saved. The lobby screen picks up the change within about 5 minutes; phones see it as soon as the site refreshes (usually a minute or two).' });
@@ -91,6 +92,7 @@ export default function App() {
 
         <nav className="side" aria-label="Sections">
           <button type="button" className={`side__link${current.kind === 'copy' ? ' side__link--on' : ''}`} onClick={() => go({ kind: 'copy' })}>Home screen and text{errCount('copy') > 0 && <span className="badge">{errCount('copy')}</span>}</button>
+          {draft.impact && <button type="button" className={`side__link${current.kind === 'impact' ? ' side__link--on' : ''}`} onClick={() => go({ kind: 'impact' })}>65 years of impact{errCount('impact') > 0 && <span className="badge">{errCount('impact')}</span>}</button>}
           {PILLARS.map((p) => (
             <div key={p} className="side__group">
               <button type="button" className={`side__link side__link--pillar${current.kind === 'pillar' && current.id === p ? ' side__link--on' : ''}`} onClick={() => go({ kind: 'pillar', id: p })}>{PILLAR_LABELS[p]}</button>
@@ -114,6 +116,7 @@ export default function App() {
           {current.kind === 'copy' && <CopyView copy={copy} onChange={(c) => setDraft({ ...draft, copy: c })} />}
           {current.kind === 'pillar' && <PillarView pillar={current.id} copy={copy} programs={programs} onCopy={(c) => setDraft({ ...draft, copy: c })} onPrograms={(p) => setDraft({ ...draft, programs: p })} open={(id) => go({ kind: 'program', id })} />}
           {current.kind === 'program' && <ProgramEditor key={current.id} id={current.id} program={programs[current.id]} errors={check.errors} onChange={(p) => setDraft({ ...draft, programs: { ...programs, [current.id]: p } })} onDelete={() => { const { [current.id]: gone, ...rest } = programs; setDraft({ ...draft, programs: rest }); go({ kind: 'pillar', id: gone.pillar }); }} />}
+          {current.kind === 'impact' && draft.impact && <ImpactView impact={draft.impact} onChange={(i) => setDraft({ ...draft, impact: i })} />}
           {current.kind === 'history' && <HistoryView isAdmin={me.role === 'admin'} dirty={dirty} onRestored={async () => { await load(); setBanner({ kind: 'ok', text: 'The earlier version is back. It is saved as a new change.' }); }} />}
         </main>
 

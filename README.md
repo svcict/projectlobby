@@ -65,6 +65,10 @@ git config core.hooksPath .githooks
 
 `mobile.html` follows the same design: Home is the pulsing 65 logo (building in, swelling, with the logo's motifs spreading behind it and a light sweep) over the pillar photos, blurred and drifting; a tap anywhere opens Our pillars. The small 65 badge above "Our pillars" goes back to the pulse. Each pillar page, and the Corporate Citizenship and Volunteerism page, carries its logo motif on the orange rule under the photo. It fits phones, small phones, landscape phones and tablets without sideways scrolling. (`?v=classic` only applies to the lobby page.)
 
+## 65 years of impact (after the first tap)
+
+Tapping the pulsing logo opens a short sequence before Our pillars: each figure counts up beside real photos (and, for the beneficiaries, a scholar's own words), then a closing scene shows the 65 logo. It moves on by itself after about 7 seconds, a tap goes to the next scene, and Skip goes straight to Our pillars. The round logo badge is hidden during the sequence, since the closing scene shows the logo itself. The content is `data/impact.json` (edited in the CMS under "65 years of impact"; `impact.js` is generated from it). Use only figures, photos and words you are sure of, and a real quote only with the speaker's permission. The phone page does not have the sequence.
+
 ## Touch taps
 
 A fingertip rarely stays perfectly still. A touch that lifts within `TAP_SLOP` (28 design px, in `app.js`) of where it landed counts as a tap, and the pillar cards use the card that was pressed, not whatever is under the finger when it lifts. Fixed controls and the landing screen have `touch-action: none`, so a drifting finger is not taken for a scroll that cancels the tap. Swiping the cards still works.

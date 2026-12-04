@@ -107,9 +107,19 @@ const server = http.createServer((req, res) => {
       await d.goto(`${base}/index.html`); await d.waitForTimeout(900);
       const m = await d.evaluate(() => document.getElementById('landing').dataset.mode);
       m === 'hero' ? pass('the default page opens on the pulsing 65 logo') : fail(`default page opened in mode ${m} (needs the 65 landing)`);
-      await d.mouse.click(300, 800); await d.waitForTimeout(1200);
+      await d.mouse.click(300, 800); await d.waitForTimeout(1500);
+      const imp = await d.evaluate(() => document.querySelector('.screen--impact').classList.contains('is-active') && document.querySelectorAll('.impact__scene').length);
+      imp >= 4 ? pass(`a touch opens the 65-year impact scenes (${imp - 1} figures and the closing logo)`) : fail(`after a touch the impact scenes were not showing (${imp})`);
+      const figs = await d.evaluate(() => [...document.querySelectorAll('.impact__num')].map((n) => n.dataset.value));
+      JSON.stringify(figs) === JSON.stringify(['4.38M', '4.7M', '412,920']) ? pass('the impact figures are 4.38M, 4.7M and 412,920') : fail(`impact figures: ${figs}`);
+      const closing = await d.evaluate(() => ({ pieces: document.querySelectorAll('.impact__logo .impact__piece').length, badge: getComputedStyle(document.getElementById('landing')).display === 'none' ? 'gone' : document.getElementById('landing').dataset.mode }));
+      (closing.pieces === 3 && closing.badge === 'off') ? pass('the closing scene is the 65 logo and the round badge is hidden during the scenes (no double 65)') : fail(`closing scene: ${JSON.stringify(closing)}`);
+      await d.waitForTimeout(2800);
+      const counted = await d.evaluate(() => document.querySelector('.impact__scene.is-on .impact__num span[aria-hidden]').textContent);
+      counted === '4.38M' ? pass('a figure counts up to its final value') : fail(`figure shows ${counted} after counting`);
+      await d.click('.impact__skip'); await d.waitForTimeout(1200);
       const m2 = await d.evaluate(() => document.getElementById('landing').dataset.mode + '/' + document.querySelector('.screen--programs').classList.contains('is-active'));
-      m2 === 'badge/true' ? pass('a touch opens Our pillars with the logo as a badge') : fail(`after a touch: ${m2}`);
+      m2 === 'badge/true' ? pass('Skip opens Our pillars with the logo as a badge') : fail(`after Skip: ${m2}`);
       await d.mouse.click(164, 140); await d.waitForTimeout(1200);
       (await d.evaluate(() => document.getElementById('landing').dataset.mode)) === 'hero' ? pass('touching the badge returns to the pulse') : fail('touching the badge did not return to the pulse');
       await d.close();
@@ -216,7 +226,7 @@ const server = http.createServer((req, res) => {
 
   // ---------- Unused photos ----------
   section('Housekeeping');
-  const code = ['index.html', 'mobile.html', 'programs.js', 'copy.js', 'pillar-page.js', 'app.js', 'mobile.js', 'kiosk.js', 'sw.js', 'styles.css', 'mobile.css', 'project-view.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+  const code = ['index.html', 'mobile.html', 'programs.js', 'copy.js', 'impact.js', 'pillar-page.js', 'app.js', 'mobile.js', 'kiosk.js', 'sw.js', 'styles.css', 'mobile.css', 'project-view.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
   const unused = [];
   (function walk(dir) { for (const f of fs.readdirSync(dir)) { const full = path.join(dir, f); fs.statSync(full).isDirectory() ? walk(full) : !code.includes(f) && unused.push(path.relative(root, full)); } })(path.join(root, 'assets'));
   unused.length ? warn(`unused files in assets: ${unused.join(', ')}`) : pass('every file in assets is used');

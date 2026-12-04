@@ -125,7 +125,7 @@
   function renderLanding() {
     if (HOME !== 'landing') return;
     landing.hidden = false;
-    const mode = state.screen === 'landing' ? 'hero' : state.screen === 'programs' ? 'badge' : 'off';
+    const mode = state.screen === 'landing' ? 'hero' : state.screen === 'programs' ? 'badge' : 'off';   // hidden during the impact scenes: the closing scene shows the logo itself
     const W = stage.offsetWidth, H = stage.offsetHeight;
     landingLogo.style.transform = mode === 'hero'
       ? `translate(${(W - 560) / 2}px, ${(H - 550) / 2 - 60}px)`
@@ -415,6 +415,7 @@
     }, 150);
   }
   function goHome() {
+    stopImpact();
     stopWarn();
     setState({ screen: HOME, warn: false });
   }
@@ -455,10 +456,95 @@
   // Opening "Our programs" from home always starts on the middle card.
   const startExplore = () => openList(MID);
 
+  // ---------- 65 years of impact: shown after the first tap (data: impact.js) ----------
+  // Each scene pairs one figure with real people (photos and words already on the kiosk),
+  // counts the figure up, and moves on by itself; a tap goes to the next one, Skip to the pillars.
+  const IMPACT = window.KIOSK_IMPACT;
+  const SCENE_MS = 7500, FINALE_MS = 9000;
+  const impactEl = $('#impact'), impactDots = $('#impactDots');
+  let impactIdx = -1, impactTimer, impactRaf;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const photo = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.draggable = false; if (cls) i.className = cls; return i; };
+  const MOTIFS = ['dots', 'arcs', 'star', 'tri', 'bars'];
+
+  function buildImpact() {
+    impactEl.textContent = '';
+    impactDots.textContent = '';
+    const number = (value) => {
+      const w = el('div', 'impact__num'); w.append(el('span', 'sr-only', value), el('span', null, '')); w.lastChild.setAttribute('aria-hidden', 'true'); w.dataset.value = value;
+      w.dataset.len = String(Math.min(8, value.length));   // longer figures are set smaller so they stay inside the column (styles.css)
+      return w;
+    };
+    IMPACT.scenes.forEach((sc) => {
+      const scene = el('section', 'impact__scene');
+      const media = el('div', 'impact__media');
+      if (sc.photos && sc.photos.length) { const m = el('div', 'impact__mosaic'); sc.photos.slice(0, 4).forEach((p) => m.append(photo(p))); media.append(m); }
+      else media.append(photo(sc.photo, 'impact__photo'));
+      if (sc.caption) media.append(el('div', 'impact__caption', sc.caption));
+      const text = el('div', 'impact__text');
+      text.append(el('div', 'impact__eyebrow', IMPACT.title), number(sc.value), el('div', 'impact__label', sc.label));
+      if (sc.quote) { const q = el('blockquote', 'impact__quote'); q.append(el('p', null, sc.quote.text)); if (sc.quote.by) q.append(el('cite', null, sc.quote.by)); text.append(q); }
+      scene.append(media, text);
+      impactEl.append(scene);
+      impactDots.append(el('i'));
+    });
+    const fin = el('section', 'impact__scene impact__scene--finale');
+    const box = el('div', 'impact__finale');
+    const chips = el('div', 'impact__chips');
+    MOTIFS.forEach((m) => { const c = el('span'); c.append(photo(`assets/motif-${m}.webp`)); chips.append(c); });
+    const go = el('button', 'u press touch impact__go'); go.dataset.action = 'impact-skip'; go.append(el('span', 'touch__label', COPY.en.learnMore ? 'Explore our pillars' : 'Explore'));
+    const logo = el('div', 'impact__logo');   // the 65 logo, its pieces building in like the landing screen
+    logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', `Ayala Foundation, ${IMPACT.finale.value} ${IMPACT.finale.label}`);
+    ['blue', 'top', 'bottom'].forEach((n) => logo.append(photo(`assets/logo-65-${n}.webp`, `impact__piece impact__piece--${n}`)));
+    box.append(logo, el('div', 'impact__label', IMPACT.finale.label), chips, go);
+    fin.append(box); impactEl.append(fin); impactDots.append(el('i'));
+  }
+
+  // Count a figure up to its final text: "4.38M", "412,920" and "65" keep their own style.
+  function countUp(box) {
+    const final = box.dataset.value, out = box.lastChild;
+    cancelAnimationFrame(impactRaf);
+    const m = final.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
+    if (!m || reducedMotion()) { out.textContent = final; return; }
+    const [, pre, numStr, suf] = m;
+    const dec = (numStr.split('.')[1] || '').length, target = parseFloat(numStr.replace(/,/g, ''));
+    const t0 = performance.now() + 350, ms = 2200;
+    const fmt = (v) => (numStr.includes(',') ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec));
+    out.textContent = pre + fmt(0) + suf;
+    const tick = (now) => {
+      const t = Math.max(0, Math.min(1, (now - t0) / ms));
+      out.textContent = t >= 1 ? final : pre + fmt(target * (1 - Math.pow(1 - t, 3))) + suf;
+      if (t < 1) impactRaf = requestAnimationFrame(tick);
+    };
+    impactRaf = requestAnimationFrame(tick);
+  }
+
+  function showImpact(i) {
+    clearTimeout(impactTimer);
+    const scenes = $$('.impact__scene', impactEl);
+    if (i >= scenes.length) { endImpact(); return; }
+    impactIdx = i;
+    scenes.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    $$('i', impactDots).forEach((d, k) => d.classList.toggle('is-on', k === i));
+    scenes[i].querySelectorAll('.impact__num').forEach(countUp);
+    impactTimer = setTimeout(() => (i === scenes.length - 1 ? endImpact() : showImpact(i + 1)), i === scenes.length - 1 ? FINALE_MS : SCENE_MS);
+  }
+  function startImpact() {
+    if (!IMPACT || !IMPACT.scenes || !IMPACT.scenes.length) { startExplore(); return; }
+    buildImpact();
+    setState({ screen: 'impact' });
+    showImpact(0);
+  }
+  const nextImpact = () => showImpact(impactIdx + 1);
+  function stopImpact() { clearTimeout(impactTimer); cancelAnimationFrame(impactRaf); impactIdx = -1; }
+  function endImpact() { stopImpact(); startExplore(); }
+
   const ACTIONS = {
     'explore-start': startExplore,
     // On the pulse a touch opens Our pillars; on the badge above "Our pillars" it goes back to the pulse.
-    'landing-start': () => (state.screen === 'landing' ? startExplore() : goHome()),
+    'landing-start': () => (state.screen === 'landing' ? startImpact() : goHome()),
+    'impact-next': () => nextImpact(),
+    'impact-skip': () => endImpact(),
     'start-over': goHome,
     'end-visit': endVisit,
     'all-programs': () => openList(0),
@@ -578,7 +664,7 @@
     if (e && e.target && e.target.closest && e.target.closest('[data-idle-modal]')) return;
     stopWarn();
     if (state.warn) setState({ warn: false });
-    if (state.screen === 'home' || state.screen === 'landing') return;
+    if (state.screen === 'home' || state.screen === 'landing' || state.screen === 'impact') return;
     // 65 edition: no warning or thank-you card; the logo simply comes back.
     if (HOME === 'landing') { idleTimer = setTimeout(goHome, LANDING_IDLE_MS); return; }
     idleTimer = setTimeout(() => {
