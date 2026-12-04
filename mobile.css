@@ -784,3 +784,61 @@ a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; 
   .m-landing__logo { --logo: min(56vh, 240px); }
   .m-landing__hint { font-size: 14px; }
 }
+
+/* ---------- 65 years of impact (phone) ---------- */
+
+.view--impact { padding: 0; gap: 0; position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #FFFFFF; cursor: pointer; }
+.mi { position: absolute; inset: 0; }
+.mi__scene { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 600ms var(--ease-out); }
+.mi__scene.is-on { opacity: 1; pointer-events: auto; }
+.mi__media { position: relative; flex: none; height: 46%; overflow: hidden; background: var(--blue-dark); }
+.mi__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 9000ms linear; }
+.mi__scene.is-on .mi__photo { transform: scale(1.07); }
+.mi__mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; }
+.mi__mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.05); transition: opacity 800ms var(--ease-out), transform 1200ms var(--ease-out); }
+.mi__scene.is-on .mi__mosaic img { opacity: 1; transform: none; }
+.mi__scene.is-on .mi__mosaic img:nth-child(2) { transition-delay: 300ms; } .mi__scene.is-on .mi__mosaic img:nth-child(3) { transition-delay: 600ms; } .mi__scene.is-on .mi__mosaic img:nth-child(4) { transition-delay: 900ms; }
+.mi__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 14px; font-size: 14px; font-weight: 600; color: #FFFFFF; background: linear-gradient(to top, rgba(4, 31, 63, 0.8), rgba(4, 31, 63, 0)); }
+.mi__text { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px 22px 56px; min-height: 0; }
+.mi__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B8530A; }
+.mi__num { font-size: min(27vw, 118px); line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--orange); }
+.mi__num[data-len="5"] { font-size: min(22vw, 98px); } .mi__num[data-len="6"] { font-size: min(19vw, 86px); } .mi__num[data-len="7"] { font-size: min(17vw, 78px); } .mi__num[data-len="8"] { font-size: min(15vw, 68px); }
+.mi__label { font-size: clamp(19px, 5.4vw, 26px); line-height: 1.22; font-weight: 600; color: var(--navy); text-wrap: balance; }
+.mi__quote { margin: 4px 0 0; display: grid; gap: 6px; }
+.mi__quote p { margin: 0; font-size: clamp(14px, 4vw, 17px); line-height: 1.4; color: var(--ink); }
+.mi__quote cite { font-style: normal; font-size: 14px; font-weight: 700; color: var(--blue); }
+.mi__eyebrow, .mi__label, .mi__quote { opacity: 0; transform: translateY(10px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.mi__num { opacity: 0; transition: opacity 400ms var(--ease-out); }
+.mi__scene.is-on .mi__eyebrow { opacity: 1; transform: none; transition-delay: 100ms; }
+.mi__scene.is-on .mi__num { opacity: 1; transition-delay: 300ms; }
+.mi__scene.is-on .mi__label { opacity: 1; transform: none; transition-delay: 800ms; }
+.mi__scene.is-on .mi__quote { opacity: 1; transform: none; transition-delay: 1800ms; }
+.mi__scene--finale { background: #F7F9FD; }
+.mi__finale { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px 24px 64px; }
+.mi__finale .mi__label { opacity: 1; transform: none; font-size: clamp(24px, 7vw, 34px); }
+.mi__logo { position: relative; width: min(84vw, 360px); height: min(84vw, 360px); margin: -34px 0 -30px; }
+.mi__piece { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mi__scene.is-on .mi__piece { animation: 1800ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.mi__scene.is-on .mi__piece--blue { animation-name: m-from-left; }
+.mi__scene.is-on .mi__piece--top { animation-name: m-from-top; animation-delay: 450ms; }
+.mi__scene.is-on .mi__piece--bottom { animation-name: m-from-bottom; animation-delay: 900ms; }
+.mi__chips { display: flex; gap: 10px; }
+.mi__chips span { width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 4px 14px rgba(4, 31, 63, 0.16); display: flex; align-items: center; justify-content: center; }
+.mi__chips img { width: 32px; height: 32px; object-fit: contain; }
+.mi__go { align-self: stretch; margin-top: 8px; text-decoration: none; }
+.mi__badge { position: absolute; z-index: 3; top: 14px; left: 14px; width: 60px; height: 60px; margin: 0; opacity: 1; transition: opacity 300ms; }
+.view--impact.is-finale .mi__badge { opacity: 0; pointer-events: none; }
+.mi__skip { position: absolute; z-index: 3; top: 14px; right: 14px; min-height: 44px; padding: 0 18px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: var(--blue); background: rgba(255, 255, 255, 0.94); border-radius: 6px; box-shadow: 0 2px 10px rgba(4, 31, 63, 0.2); text-decoration: none; }
+.mi__dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 8px; }
+.mi__dots i { width: 26px; height: 4px; border-radius: 2px; background: var(--navy); opacity: 0.25; transition: opacity 300ms; }
+.mi__dots i.is-on { opacity: 1; background: var(--orange); }
+@media (prefers-reduced-motion: reduce) {
+  .mi__photo, .mi__mosaic img { transition: opacity 300ms; transform: none !important; }
+  .mi__scene.is-on .mi__piece { animation: none; }
+  .mi__eyebrow, .mi__label, .mi__quote { transform: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mi__scene { flex-direction: row; } .mi__media { width: 46%; height: auto; }
+  .mi__num { font-size: min(14vh, 70px) !important; } .mi__label { font-size: 18px; } .mi__text { padding: 14px 20px 40px; }
+  .mi__logo { width: min(60vh, 220px); height: min(60vh, 220px); margin: -20px 0; } .mi__finale { gap: 8px; padding-bottom: 40px; } .mi__finale .mi__label { font-size: 20px; } .mi__chips { display: none; }
+}

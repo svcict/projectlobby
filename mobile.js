@@ -15,6 +15,7 @@
   // Older #programs and #project/<id> links still work.
   const ROUTES = {
     '': { view: 'home' },
+    'impact': { view: 'impact', parent: '' },
     'pillars': { view: 'programs', parent: '' },
     'programs': { view: 'programs', parent: '' },
     'arts': { view: 'program', prog: 'arts', parent: 'pillars' },
@@ -100,9 +101,9 @@
     renderProjectList(t, prog);
     renderProject(t, route.project);
 
-    $('#back').hidden = route.view === 'home';
+    $('#back').hidden = route.view === 'home' || route.view === 'impact';
     // Home has no back button or title, so the bar would be empty.
-    $('.top').hidden = route.view === 'home';
+    $('.top').hidden = route.view === 'home' || route.view === 'impact';
     $('#barTitle').textContent = {
       home: '', programs: t.allTitle, program: pg.title,
       project: route.project ? PROJECTS[route.project].title : ''
@@ -227,10 +228,85 @@
     }
   });
 
+  // ---------- 65 years of impact (after the first tap on Home) ----------
+  // The same scenes as the kiosk (data: impact.js): each figure counts up beside real photos, the
+  // scene moves on by itself, a tap goes to the next one, Skip to Our pillars.
+  const IMPACT = window.KIOSK_IMPACT;
+  const SCENE_MS = 7000, FINALE_MS = 12000;
+  const miEl = $('#mi'), miDots = $('#miDots'), miView = $('.view--impact'), miBadge = $('#miBadge');
+  let miIdx = -1, miTimer;
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const pic = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.draggable = false; if (cls) i.className = cls; return i; };
+
+  function buildImpact() {
+    miEl.textContent = ''; miDots.textContent = '';
+    const number = (value) => { const w = node('div', 'mi__num'); w.append(node('span', 'sr-only', value), node('span', null, '')); w.lastChild.setAttribute('aria-hidden', 'true'); w.dataset.value = value; w.dataset.len = String(Math.min(8, value.length)); return w; };
+    IMPACT.scenes.forEach((sc) => {
+      const scene = node('section', 'mi__scene');
+      const media = node('div', 'mi__media');
+      if (sc.photos && sc.photos.length) { const m = node('div', 'mi__mosaic'); sc.photos.slice(0, 4).forEach((p) => m.append(pic(p))); media.append(m); }
+      else media.append(pic(sc.photo, 'mi__photo'));
+      if (sc.caption) media.append(node('div', 'mi__caption', sc.caption));
+      const text = node('div', 'mi__text');
+      text.append(node('div', 'mi__eyebrow', IMPACT.title), number(sc.value), node('div', 'mi__label', sc.label));
+      if (sc.quote) { const q = node('blockquote', 'mi__quote'); q.append(node('p', null, sc.quote.text)); if (sc.quote.by) q.append(node('cite', null, sc.quote.by)); text.append(q); }
+      scene.append(media, text); miEl.append(scene); miDots.append(node('i'));
+    });
+    const fin = node('section', 'mi__scene mi__scene--finale');
+    const box = node('div', 'mi__finale');
+    const logo = node('div', 'mi__logo');
+    logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', `Ayala Foundation, ${IMPACT.finale.value} ${IMPACT.finale.label}`);
+    ['blue', 'top', 'bottom'].forEach((n) => logo.append(pic(`assets/logo-65-${n}.webp`, `mi__piece mi__piece--${n}`)));
+    const chips = node('div', 'mi__chips');
+    ['dots', 'arcs', 'star', 'tri', 'bars'].forEach((m) => { const c = node('span'); c.append(pic(`assets/motif-${m}.webp`)); chips.append(c); });
+    const go = node('a', 'u press m-cta mi__go'); go.href = '#pillars';
+    go.innerHTML = '<span class="m-cta__label">Explore our pillars</span><span class="m-cta__go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#F0781E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    box.append(logo, node('div', 'mi__label', IMPACT.finale.label), chips, go);
+    fin.append(box); miEl.append(fin); miDots.append(node('i'));
+  }
+
+  // Count a figure up to its final text: "4.38M", "412,920" keep their own style.
+  function countUp(box) {
+    const final = box.dataset.value, out = box.lastChild;
+    cancelAnimationFrame(box._raf);
+    const m = final.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
+    if (!m || reduced()) { out.textContent = final; return; }
+    const [, pre, numStr, suf] = m;
+    const dec = (numStr.split('.')[1] || '').length, target = parseFloat(numStr.replace(/,/g, ''));
+    const t0 = performance.now() + 300, ms = 2000;
+    const fmt = (v) => (numStr.includes(',') ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec));
+    out.textContent = pre + fmt(0) + suf;
+    const tick = (now) => { const t = Math.max(0, Math.min(1, (now - t0) / ms)); out.textContent = t >= 1 ? final : pre + fmt(target * (1 - Math.pow(1 - t, 3))) + suf; if (t < 1) box._raf = requestAnimationFrame(tick); };
+    box._raf = requestAnimationFrame(tick);
+  }
+
+  function showImpact(i) {
+    clearTimeout(miTimer);
+    const scenes = $$('.mi__scene', miEl);
+    if (i >= scenes.length) { endImpact(); return; }
+    miIdx = i;
+    scenes.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    $$('i', miDots).forEach((d, k) => d.classList.toggle('is-on', k === i));
+    miView.classList.toggle('is-finale', i === scenes.length - 1);   // the closing scene shows the full logo, so the round badge steps aside
+    scenes[i].querySelectorAll('.mi__num').forEach(countUp);
+    miTimer = setTimeout(() => (i === scenes.length - 1 ? endImpact() : showImpact(i + 1)), i === scenes.length - 1 ? FINALE_MS : SCENE_MS);
+  }
+  function startImpact() { buildImpact(); showImpact(0); }
+  function stopImpact() { clearTimeout(miTimer); $$('.mi__num', miEl).forEach((n) => cancelAnimationFrame(n._raf)); miIdx = -1; }
+  // Going on to Our pillars replaces this entry, so the phone's Back goes to Home and not through the scenes again.
+  function endImpact() { stopImpact(); replacing = true; location.replace('#pillars'); }
+  // A tap anywhere on a scene (not on Skip, the badge or the button) goes to the next one.
+  miView.addEventListener('click', (e) => {
+    if (e.target.closest('#miSkip, .mi__go')) { e.preventDefault(); endImpact(); return; }   // Skip and Explore replace this entry too
+    if (e.target.closest('a, button')) return;
+    if (miIdx >= 0) showImpact(miIdx + 1);
+  });
+
   // ---------- Navigation ----------
 
   // How deep each view sits: home, pillars, a pillar, a program.
-  const DEPTH = { home: 0, programs: 1, program: 2, project: 3 };
+  const DEPTH = { home: 0, impact: 0, programs: 1, program: 2, project: 3 };
   let booted = false, depth = 0;
   function onRoute() {
     // A bad address (a broken % escape, or a name like "toString" that every
@@ -238,9 +314,11 @@
     let key = '';
     try { key = decodeURIComponent(location.hash.replace(/^#\/?/, '')); } catch (_) { /* malformed: Home */ }
     state.route = Object.prototype.hasOwnProperty.call(ROUTES, key) ? key : '';
+    if (state.route === 'impact' && !(window.KIOSK_IMPACT && window.KIOSK_IMPACT.scenes && window.KIOSK_IMPACT.scenes.length)) state.route = 'pillars';   // nothing to show: go on to Our pillars
     state.tab = 0;
     trackHistory();
     render();
+    if ((ROUTES[state.route] || {}).view === 'impact') startImpact(); else stopImpact();
     window.scrollTo(0, 0);
     // Going deeper, the new screen comes in from the right; going back, from
     // the left; reduced motion keeps only the fade.

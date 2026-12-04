@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Ayala Foundation logo beside a photo of two Iraya Mangyan weavers">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="mobile.css?v=b8054b8733">
+<link rel="stylesheet" href="mobile.css?v=a95ca3d614">
 </head>
 <body>
 <div class="page">
@@ -37,7 +37,7 @@
 
   <!-- Home -->
   <section class="view view--home" data-view="home" hidden>
-    <a class="m-slides" href="#pillars">
+    <a class="m-slides" href="#impact">
       <div class="m-slide"><div class="slot" data-priority data-src="assets/m/community-card.webp" data-ph="Community Development photo"></div></div>
       <div class="m-slide"><div class="slot" data-defer data-src="assets/m/arts-card.webp" data-ph="Arts and Culture photo"></div></div>
       <div class="m-slide"><div class="slot" data-defer data-src="assets/m/leadership-card.webp" data-ph="Leadership Development photo"></div></div>
@@ -60,6 +60,14 @@
       </div>
       <p class="m-landing__hint" aria-hidden="true">TAP TO EXPLORE</p>
     </div>
+  </section>
+
+  <!-- 65 years of impact: shown after the first tap on Home, built by mobile.js from impact.js. A tap goes to the next scene. -->
+  <section class="view view--impact" data-view="impact" hidden>
+    <div class="mi" id="mi"></div>
+    <a class="m-badge mi__badge" id="miBadge" href="#" aria-label="Back to the start"><img class="m-piece m-piece--blue" src="assets/logo-65-blue.webp" alt="" draggable="false"><img class="m-piece m-piece--top" src="assets/logo-65-top.webp" alt="" draggable="false"><img class="m-piece m-piece--bottom" src="assets/logo-65-bottom.webp" alt="" draggable="false"></a>
+    <a class="u mi__skip" id="miSkip" href="#pillars">Skip</a>
+    <div class="mi__dots" id="miDots" aria-hidden="true"></div>
   </section>
 
   <!-- Our pillars -->
@@ -189,9 +197,10 @@
 </div>
 <script src="copy.js?v=60491306ea"></script>
 <script src="pillar-page.js?v=8aa55cf2d5"></script>
+<script src="impact.js?v=843c4773db"></script>
 <script src="programs.js?v=93998e4c07"></script>
 <script src="project-view.js?v=e59e9c0843"></script>
 <script src="analytics.js?v=b8a9c1a11e"></script>
-<script src="mobile.js?v=fba20c8dc0"></script>
+<script src="mobile.js?v=92d50c1062"></script>
 </body>
 </html>
