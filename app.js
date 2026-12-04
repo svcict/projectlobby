@@ -21,7 +21,7 @@
   const SLIDE_MS = 7000;
   const IDLE_MS = 75000;
   const WARN_SECONDS = 15;
-  const LANDING_IDLE_MS = 5000;   // 65 edition: back to the pulsing logo after 5 s untouched
+  const LANDING_IDLE_MS = 30000;   // 65 edition: back to the pulsing logo after 30 s untouched
 
   const ICONS = (() => {
     const chevron = (size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" style="flex:none;display:block"><path d="M9 5l7 7-7 7" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
