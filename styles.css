@@ -992,6 +992,14 @@ img { -webkit-user-drag: none; user-select: none; }
 .tap-burst img { width: 100%; height: 100%; object-fit: contain; display: block; }
 @keyframes tap-burst { 0% { transform: scale(0.35); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tap-burst { display: none; } }
+/* A ring from every touch point. */
+.tap-ripple { position: absolute; z-index: 24; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 7px solid var(--orange); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 0 24px rgba(240, 120, 30, 0.5); pointer-events: none; opacity: 0; animation: tap-ripple 650ms cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+@keyframes tap-ripple { 0% { transform: scale(0.3); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+/* A shape's colour grows over the screen, then clears to show its pillar. */
+.colour-wash { position: absolute; z-index: 30; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: var(--wash, var(--orange)); pointer-events: none; transform: scale(0.4); opacity: 0.95; transition: transform 560ms cubic-bezier(0.55, 0, 0.3, 1), opacity 480ms ease-out; }
+.colour-wash.is-full { transform: scale(22); }
+.colour-wash.is-out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .tap-ripple, .colour-wash { display: none; } }
 
 .arrow {
   position: absolute;

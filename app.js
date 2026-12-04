@@ -153,6 +153,37 @@
     stage.appendChild(el);
   }
 
+  // ---------- Touch feedback ----------
+  // A soft ring from every touch point, so a visitor always sees that the screen heard them.
+  stage.addEventListener('pointerdown', (e) => {
+    if (reducedMotion()) return;
+    const r = stage.getBoundingClientRect();
+    const ring = document.createElement('div');
+    ring.className = 'tap-ripple';
+    ring.style.left = `${(e.clientX - r.left) / state.scale}px`;
+    ring.style.top = `${(e.clientY - r.top) / state.scale}px`;
+    ring.addEventListener('animationend', () => ring.remove());
+    stage.appendChild(ring);
+  }, true);
+
+  // A shape on the closing scene grows into a wash of its colour that carries the visitor into the pillar,
+  // then fades to reveal the page. `then` runs when the wash covers the screen.
+  let washing = false;
+  function colourWash(fromEl, colour, then) {
+    if (washing) return;
+    if (reducedMotion()) { then(); return; }
+    washing = true;
+    const r = stage.getBoundingClientRect(), b = fromEl.getBoundingClientRect();
+    const wash = document.createElement('div');
+    wash.className = 'colour-wash';
+    wash.style.left = `${(b.left + b.width / 2 - r.left) / state.scale}px`;
+    wash.style.top = `${(b.top + b.height / 2 - r.top) / state.scale}px`;
+    wash.style.setProperty('--wash', colour);
+    stage.appendChild(wash);
+    requestAnimationFrame(() => wash.classList.add('is-full'));
+    setTimeout(() => { then(); wash.classList.add('is-out'); setTimeout(() => { wash.remove(); washing = false; }, 520); }, 560);
+  }
+
   // ---------- Rendering ----------
 
   function render() {
@@ -554,9 +585,12 @@
     'impact-next': () => nextImpact(),
     'impact-skip': () => endImpact(),
     'impact-pillar': (el) => {
-      const to = el.dataset.to; stopImpact();
-      if (to === 'ccv') setState({ screen: 'project', project: 'ccv', projTab: 0, idx: MID, txtIdx: MID });
-      else { const i = Math.max(0, PROGRAM_PAGES.indexOf(to)); setState({ screen: 'program', prog: to, idx: i, txtIdx: i }); }
+      const to = el.dataset.to;
+      colourWash(el, to === 'leadership' ? 'var(--blue)' : 'var(--orange)', () => {
+        stopImpact();
+        if (to === 'ccv') setState({ screen: 'project', project: 'ccv', projTab: 0, idx: MID, txtIdx: MID });
+        else { const i = Math.max(0, PROGRAM_PAGES.indexOf(to)); setState({ screen: 'program', prog: to, idx: i, txtIdx: i }); }
+      });
     },
     'start-over': goHome,
     'end-visit': endVisit,

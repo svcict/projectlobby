@@ -300,11 +300,29 @@
   function stopImpact() { clearTimeout(miTimer); $$('.mi__num', miEl).forEach((n) => cancelAnimationFrame(n._raf)); miIdx = -1; }
   // Going on to Our pillars replaces this entry, so the phone's Back goes to Home and not through the scenes again.
   function endImpact() { stopImpact(); replacing = true; location.replace('#pillars'); }
+  // A soft ring from every touch, so the visitor sees the page heard them.
+  document.addEventListener('pointerdown', (e) => {
+    if (reduced()) return;
+    const ring = node('div', 'm-ripple');
+    ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`;
+    ring.addEventListener('animationend', () => ring.remove());
+    document.body.append(ring);
+  }, true);
   // A tap anywhere on a scene (not on Skip, the badge or the button) goes to the next one.
   miView.addEventListener('click', (e) => {
     if (e.target.closest('#miSkip, .mi__go')) { e.preventDefault(); endImpact(); return; }   // Skip and Explore replace this entry too
     const chip = e.target.closest('.mi__chip');
-    if (chip) { e.preventDefault(); stopImpact(); replacing = true; location.replace(chip.getAttribute('href')); return; }   // the shape opens its pillar; Back goes Home
+    if (chip) {   // the shape grows into a wash of its colour, then opens its pillar; Back goes Home
+      e.preventDefault(); stopImpact();
+      const go = () => { replacing = true; location.replace(chip.getAttribute('href')); };
+      if (reduced()) { go(); return; }
+      const b = chip.getBoundingClientRect(), wash = node('div', 'm-wash');
+      wash.style.left = `${b.left + b.width / 2}px`; wash.style.top = `${b.top + b.height / 2}px`;
+      wash.style.setProperty('--wash', chip.getAttribute('href') === '#leadership' ? 'var(--blue)' : 'var(--orange)');
+      document.body.append(wash); requestAnimationFrame(() => wash.classList.add('is-full'));
+      setTimeout(() => { go(); wash.classList.add('is-out'); setTimeout(() => wash.remove(), 500); }, 520);
+      return;
+    }
     if (e.target.closest('a, button')) return;
     if (miIdx >= 0) showImpact(miIdx + 1);
   });
