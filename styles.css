@@ -1153,7 +1153,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .impact__num[data-len="6"] { font-size: 172px; }
 .impact__num[data-len="7"] { font-size: 156px; }
 .impact__num[data-len="8"] { font-size: 138px; }
-.impact__num { font-size: 230px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--orange); font-variant-numeric: tabular-nums; }
+.impact__num { font-size: 230px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--orange); }
 .impact__label { font-size: 48px; line-height: 1.2; font-weight: 600; color: var(--navy); max-width: 720px; text-wrap: balance; }
 .impact__quote { margin: 12px 0 0; max-width: 720px; display: grid; gap: 14px; }
 .impact__quote p { margin: 0; font-size: 32px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
@@ -1168,7 +1168,11 @@ img { -webkit-user-drag: none; user-select: none; }
 .impact__scene.is-on .impact__quote { opacity: 1; transform: none; transition-delay: 2000ms; }
 /* Closing scene: the years, centred. */
 .impact__scene--finale { grid-template-columns: minmax(0, 1fr); background: var(--paper, #F7F9FD); }
-.impact__finale { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; padding-bottom: 60px; }
+.impact__finale { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; padding-bottom: 40px; }
+.impact__finale .impact__label { font-size: 64px; max-width: none; }
+.impact__chips { display: flex; gap: 28px; margin-top: 8px; }
+.impact__chips span { width: 124px; height: 124px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 10px 28px rgba(4, 31, 63, 0.18); display: flex; align-items: center; justify-content: center; }
+.impact__chips img { width: 78px; height: 78px; object-fit: contain; }
 .impact__logo { position: relative; width: 660px; height: 660px; margin: -78px 0 -72px; }
 .impact__piece { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .impact__scene.is-on .impact__piece { animation-duration: 2000ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); animation-fill-mode: backwards; }
@@ -1179,7 +1183,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .impact__chips { display: flex; gap: 28px; margin-top: 16px; }
 .impact__chips span { width: 124px; height: 124px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 10px 28px rgba(4, 31, 63, 0.18); display: flex; align-items: center; justify-content: center; }
 .impact__chips img { width: 78px; height: 78px; object-fit: contain; }
-.impact__go { margin-top: 24px; }
+.impact__go { margin-top: 16px; }
 .impact__skip { position: absolute; z-index: 5; top: 44px; right: 56px; height: 64px; padding: 0 30px; font-size: 26px; font-weight: 600; color: var(--blue); background: rgba(255, 255, 255, 0.92); border-radius: 4px; box-shadow: 0 4px 16px rgba(4, 31, 63, 0.2); }
 .impact__dots { position: absolute; z-index: 5; right: 56px; bottom: 52px; display: flex; gap: 12px; }
 .impact__dots i { width: 44px; height: 6px; border-radius: 3px; background: var(--navy); opacity: 0.25; transition: opacity 400ms; }

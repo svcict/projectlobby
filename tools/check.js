@@ -112,11 +112,14 @@ const server = http.createServer((req, res) => {
       imp >= 4 ? pass(`a touch opens the 65-year impact scenes (${imp - 1} figures and the closing logo)`) : fail(`after a touch the impact scenes were not showing (${imp})`);
       const figs = await d.evaluate(() => [...document.querySelectorAll('.impact__num')].map((n) => n.dataset.value));
       JSON.stringify(figs) === JSON.stringify(['4.38M', '4.7M', '412,920']) ? pass('the impact figures are 4.38M, 4.7M and 412,920') : fail(`impact figures: ${figs}`);
-      const closing = await d.evaluate(() => ({ pieces: document.querySelectorAll('.impact__logo .impact__piece').length, badge: getComputedStyle(document.getElementById('landing')).display === 'none' ? 'gone' : document.getElementById('landing').dataset.mode }));
-      (closing.pieces === 3 && closing.badge === 'off') ? pass('the closing scene is the 65 logo and the round badge is hidden during the scenes (no double 65)') : fail(`closing scene: ${JSON.stringify(closing)}`);
+      const onScenes = await d.evaluate(() => document.getElementById('landing').dataset.mode);
+      onScenes === 'badge' ? pass('the round logo badge stays over the photo scenes') : fail(`badge over the scenes: ${onScenes}`);
       await d.waitForTimeout(2800);
       const counted = await d.evaluate(() => document.querySelector('.impact__scene.is-on .impact__num span[aria-hidden]').textContent);
       counted === '4.38M' ? pass('a figure counts up to its final value') : fail(`figure shows ${counted} after counting`);
+      for (let k = 0; k < 3; k++) { await d.mouse.click(900, 600); await d.waitForTimeout(700); }
+      const closing = await d.evaluate(() => ({ pieces: document.querySelectorAll('.impact__logo .impact__piece').length, badge: document.getElementById('landing').dataset.mode, on: document.querySelector('.impact__scene--finale').classList.contains('is-on') }));
+      (closing.on && closing.pieces === 3 && closing.badge === 'off') ? pass('the closing scene shows the 65 logo and the round badge steps aside (no double 65)') : fail(`closing scene: ${JSON.stringify(closing)}`);
       await d.click('.impact__skip'); await d.waitForTimeout(1200);
       const m2 = await d.evaluate(() => document.getElementById('landing').dataset.mode + '/' + document.querySelector('.screen--programs').classList.contains('is-active'));
       m2 === 'badge/true' ? pass('Skip opens Our pillars with the logo as a badge') : fail(`after Skip: ${m2}`);

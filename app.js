@@ -125,7 +125,7 @@
   function renderLanding() {
     if (HOME !== 'landing') return;
     landing.hidden = false;
-    const mode = state.screen === 'landing' ? 'hero' : state.screen === 'programs' ? 'badge' : 'off';   // hidden during the impact scenes: the closing scene shows the logo itself
+    const mode = state.screen === 'landing' ? 'hero' : state.screen === 'programs' ? 'badge' : state.screen === 'impact' ? (stage.dataset.impactFinale ? 'off' : 'badge') : 'off';   // the closing scene shows the full logo itself, so the round badge steps aside there
     const W = stage.offsetWidth, H = stage.offsetHeight;
     landingLogo.style.transform = mode === 'hero'
       ? `translate(${(W - 560) / 2}px, ${(H - 550) / 2 - 60}px)`
@@ -462,10 +462,9 @@
   const IMPACT = window.KIOSK_IMPACT;
   const SCENE_MS = 7500, FINALE_MS = 9000;
   const impactEl = $('#impact'), impactDots = $('#impactDots');
-  let impactIdx = -1, impactTimer, impactRaf;
+  let impactIdx = -1, impactTimer;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const photo = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.draggable = false; if (cls) i.className = cls; return i; };
-  const MOTIFS = ['dots', 'arcs', 'star', 'tri', 'bars'];
 
   function buildImpact() {
     impactEl.textContent = '';
@@ -488,14 +487,15 @@
       impactEl.append(scene);
       impactDots.append(el('i'));
     });
+    // Closing scene: the 65 logo with its shapes, the five pillar motifs, and the way on.
     const fin = el('section', 'impact__scene impact__scene--finale');
     const box = el('div', 'impact__finale');
-    const chips = el('div', 'impact__chips');
-    MOTIFS.forEach((m) => { const c = el('span'); c.append(photo(`assets/motif-${m}.webp`)); chips.append(c); });
-    const go = el('button', 'u press touch impact__go'); go.dataset.action = 'impact-skip'; go.append(el('span', 'touch__label', COPY.en.learnMore ? 'Explore our pillars' : 'Explore'));
-    const logo = el('div', 'impact__logo');   // the 65 logo, its pieces building in like the landing screen
+    const logo = el('div', 'impact__logo');   // the logo's pieces build in like the landing screen
     logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', `Ayala Foundation, ${IMPACT.finale.value} ${IMPACT.finale.label}`);
     ['blue', 'top', 'bottom'].forEach((n) => logo.append(photo(`assets/logo-65-${n}.webp`, `impact__piece impact__piece--${n}`)));
+    const chips = el('div', 'impact__chips');
+    ['dots', 'arcs', 'star', 'tri', 'bars'].forEach((m) => { const c = el('span'); c.append(photo(`assets/motif-${m}.webp`)); chips.append(c); });
+    const go = el('button', 'u press touch impact__go'); go.dataset.action = 'impact-skip'; go.append(el('span', 'touch__label', 'Explore our pillars'));
     box.append(logo, el('div', 'impact__label', IMPACT.finale.label), chips, go);
     fin.append(box); impactEl.append(fin); impactDots.append(el('i'));
   }
@@ -503,7 +503,7 @@
   // Count a figure up to its final text: "4.38M", "412,920" and "65" keep their own style.
   function countUp(box) {
     const final = box.dataset.value, out = box.lastChild;
-    cancelAnimationFrame(impactRaf);
+    cancelAnimationFrame(box._raf);
     const m = final.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
     if (!m || reducedMotion()) { out.textContent = final; return; }
     const [, pre, numStr, suf] = m;
@@ -514,9 +514,9 @@
     const tick = (now) => {
       const t = Math.max(0, Math.min(1, (now - t0) / ms));
       out.textContent = t >= 1 ? final : pre + fmt(target * (1 - Math.pow(1 - t, 3))) + suf;
-      if (t < 1) impactRaf = requestAnimationFrame(tick);
+      if (t < 1) box._raf = requestAnimationFrame(tick);
     };
-    impactRaf = requestAnimationFrame(tick);
+    box._raf = requestAnimationFrame(tick);
   }
 
   function showImpact(i) {
@@ -525,6 +525,8 @@
     if (i >= scenes.length) { endImpact(); return; }
     impactIdx = i;
     scenes.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    if (i === scenes.length - 1) stage.dataset.impactFinale = '1'; else delete stage.dataset.impactFinale;
+    renderLanding();
     $$('i', impactDots).forEach((d, k) => d.classList.toggle('is-on', k === i));
     scenes[i].querySelectorAll('.impact__num').forEach(countUp);
     impactTimer = setTimeout(() => (i === scenes.length - 1 ? endImpact() : showImpact(i + 1)), i === scenes.length - 1 ? FINALE_MS : SCENE_MS);
@@ -536,7 +538,7 @@
     showImpact(0);
   }
   const nextImpact = () => showImpact(impactIdx + 1);
-  function stopImpact() { clearTimeout(impactTimer); cancelAnimationFrame(impactRaf); impactIdx = -1; }
+  function stopImpact() { delete stage.dataset.impactFinale; clearTimeout(impactTimer); $$('.impact__num', impactEl).forEach((n) => cancelAnimationFrame(n._raf)); impactIdx = -1; }
   function endImpact() { stopImpact(); startExplore(); }
 
   const ACTIONS = {

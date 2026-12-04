@@ -67,7 +67,7 @@ git config core.hooksPath .githooks
 
 ## 65 years of impact (after the first tap)
 
-Tapping the pulsing logo opens a short sequence before Our pillars: each figure counts up beside real photos (and, for the beneficiaries, a scholar's own words), then a closing scene shows the 65 logo. It moves on by itself after about 7 seconds, a tap goes to the next scene, and Skip goes straight to Our pillars. The round logo badge is hidden during the sequence, since the closing scene shows the logo itself. The content is `data/impact.json` (edited in the CMS under "65 years of impact"; `impact.js` is generated from it). Use only figures, photos and words you are sure of, and a real quote only with the speaker's permission. The phone page does not have the sequence.
+Tapping the pulsing logo opens a short sequence before Our pillars: each figure counts up beside real photos (and, for the beneficiaries, a scholar's own words), then a closing scene shows the 65 logo. It moves on by itself after about 7 seconds, a tap goes to the next scene, and Skip goes straight to Our pillars. The round logo badge stays over the photo scenes and steps aside for the closing scene, which shows the full logo itself. The content is `data/impact.json` (edited in the CMS under "65 years of impact"; `impact.js` is generated from it). Use only figures, photos and words you are sure of, and a real quote only with the speaker's permission. The phone page does not have the sequence.
 
 ## Touch taps
 
