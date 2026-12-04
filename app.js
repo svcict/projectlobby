@@ -494,7 +494,13 @@
     logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', `Ayala Foundation, ${IMPACT.finale.value} ${IMPACT.finale.label}`);
     ['blue', 'top', 'bottom'].forEach((n) => logo.append(photo(`assets/logo-65-${n}.webp`, `impact__piece impact__piece--${n}`)));
     const chips = el('div', 'impact__chips');
-    ['dots', 'arcs', 'star', 'tri', 'bars'].forEach((m) => { const c = el('span'); c.append(photo(`assets/motif-${m}.webp`)); chips.append(c); });
+    // Each shape is a way in to its own pillar (a stray touch on one lands somewhere useful).
+    const CHIP_TO = { dots: ['community', 'Community Development'], arcs: ['arts', 'Arts and Culture'], star: ['leadership', 'Leadership Development'], tri: ['bigbets', 'Education'], bars: ['ccv', 'Corporate Citizenship and Volunteerism'] };
+    Object.keys(CHIP_TO).forEach((m) => {
+      const c = el('button', 'u press impact__chip'); c.type = 'button';
+      c.dataset.action = 'impact-pillar'; c.dataset.to = CHIP_TO[m][0]; c.setAttribute('aria-label', CHIP_TO[m][1]);
+      c.append(photo(`assets/motif-${m}.webp`)); chips.append(c);
+    });
     const go = el('button', 'u press touch impact__go'); go.dataset.action = 'impact-skip'; go.append(el('span', 'touch__label', 'Explore our pillars'));
     box.append(logo, el('div', 'impact__label', IMPACT.finale.label), chips, go);
     fin.append(box); impactEl.append(fin); impactDots.append(el('i'));
@@ -547,6 +553,11 @@
     'landing-start': () => (state.screen === 'landing' ? startImpact() : goHome()),
     'impact-next': () => nextImpact(),
     'impact-skip': () => endImpact(),
+    'impact-pillar': (el) => {
+      const to = el.dataset.to; stopImpact();
+      if (to === 'ccv') setState({ screen: 'project', project: 'ccv', projTab: 0, idx: MID, txtIdx: MID });
+      else { const i = Math.max(0, PROGRAM_PAGES.indexOf(to)); setState({ screen: 'program', prog: to, idx: i, txtIdx: i }); }
+    },
     'start-over': goHome,
     'end-visit': endVisit,
     'all-programs': () => openList(0),

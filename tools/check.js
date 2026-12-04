@@ -35,6 +35,8 @@ const root = path.resolve(__dirname, '..');
 const results = { fail: 0, warn: 0, pass: 0 };
 const say = (kind, msg) => { results[kind] += 1; console.log(`${kind.toUpperCase().padEnd(4)} ${msg}`); };
 const pass = (m) => say('pass', m), warn = (m) => say('warn', m), fail = (m) => say('fail', m);
+// A real touch lands on whatever is at the spot, so tap the spot (not Playwright's actionability wait).
+const tapAt = async (d, sel) => { const r = await d.evaluate((q) => { const b = document.querySelector(q).getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, sel); await d.mouse.click(r.x, r.y); };
 const section = (t) => console.log(`\n${t}`);
 
 // ---------- Static server ----------
@@ -120,11 +122,24 @@ const server = http.createServer((req, res) => {
       for (let k = 0; k < 3; k++) { await d.mouse.click(900, 600); await d.waitForTimeout(700); }
       const closing = await d.evaluate(() => ({ pieces: document.querySelectorAll('.impact__logo .impact__piece').length, badge: document.getElementById('landing').dataset.mode, on: document.querySelector('.impact__scene--finale').classList.contains('is-on') }));
       (closing.on && closing.pieces === 3 && closing.badge === 'off') ? pass('the closing scene shows the 65 logo and the round badge steps aside (no double 65)') : fail(`closing scene: ${JSON.stringify(closing)}`);
-      await d.click('.impact__skip'); await d.waitForTimeout(1200);
+      (await d.evaluate(() => getComputedStyle(document.querySelector('.impact__skip')).display)) === 'none' ? pass('the closing scene has no Skip button') : fail('Skip is showing on the closing scene');
+      await tapAt(d, '.impact__go'); await d.waitForTimeout(1200);
       const m2 = await d.evaluate(() => document.getElementById('landing').dataset.mode + '/' + document.querySelector('.screen--programs').classList.contains('is-active'));
-      m2 === 'badge/true' ? pass('Skip opens Our pillars with the logo as a badge') : fail(`after Skip: ${m2}`);
+      m2 === 'badge/true' ? pass('Explore our pillars opens Our pillars with the logo as a badge') : fail(`after Explore: ${m2}`);
       await d.mouse.click(164, 140); await d.waitForTimeout(1200);
       (await d.evaluate(() => document.getElementById('landing').dataset.mode)) === 'hero' ? pass('touching the badge returns to the pulse') : fail('touching the badge did not return to the pulse');
+      // Each shape on the closing scene opens its own pillar.
+      const TO = { community: 'community', arts: 'arts', leadership: 'leadership', bigbets: 'bigbets', ccv: 'ccv' };
+      for (const to of Object.values(TO)) {
+        await d.goto(`${base}/index.html`); await d.waitForTimeout(1500);   // a fresh start each time
+        await d.mouse.click(300, 800); await d.waitForTimeout(1200);
+        for (let k = 0; k < 3; k++) { await d.mouse.click(900, 600); await d.waitForTimeout(600); }
+        await tapAt(d, `.impact__chip[data-to="${to}"]`);
+        await d.waitForTimeout(900);
+        const got = await d.evaluate(() => { const a = document.querySelector('.screen[aria-hidden=false]'); return a ? a.dataset.screen : ''; });
+        const want = to === 'ccv' ? 'project' : 'program';   // the pillar page (the base layer stays painted, so read the one that is not aria-hidden)
+        got === want ? pass(`the ${to} shape on the closing scene opens its page`) : fail(`the ${to} shape opened "${got}"`);
+      }
       await d.close();
     }
     const figs = await p.evaluate(() => [...document.querySelectorAll('.home-stat')].map((e) => e.textContent.trim()).filter(Boolean).length);
@@ -218,7 +233,7 @@ const server = http.createServer((req, res) => {
     // Back arrow
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const p = await ctx.newPage(); await p.goto(`${base}/mobile.html`); await p.waitForTimeout(500);
-    await p.click('.m-slides'); await p.waitForTimeout(500); await p.click('#miSkip'); await p.waitForTimeout(400); await p.click('a[href="#leadership"]'); await p.waitForTimeout(250); await p.click('#projectList a'); await p.waitForTimeout(300);
+    await p.click('.m-slides'); await p.waitForTimeout(500); await p.click('#miSkip'); await p.waitForTimeout(400); await p.click('.m-card[href="#leadership"]'); await p.waitForTimeout(250); await p.click('#projectList a'); await p.waitForTimeout(300);
     const len = await p.evaluate(() => history.length);
     const seen = [];
     for (let i = 0; i < 3; i++) { await p.click('#back'); await p.waitForTimeout(300); seen.push(await p.evaluate(() => location.hash || '(home)')); }

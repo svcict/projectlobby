@@ -259,7 +259,11 @@
     logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', `Ayala Foundation, ${IMPACT.finale.value} ${IMPACT.finale.label}`);
     ['blue', 'top', 'bottom'].forEach((n) => logo.append(pic(`assets/logo-65-${n}.webp`, `mi__piece mi__piece--${n}`)));
     const chips = node('div', 'mi__chips');
-    ['dots', 'arcs', 'star', 'tri', 'bars'].forEach((m) => { const c = node('span'); c.append(pic(`assets/motif-${m}.webp`)); chips.append(c); });
+    const CHIP_TO = { dots: ['community', 'Community Development'], arcs: ['arts', 'Arts and Culture'], star: ['leadership', 'Leadership Development'], tri: ['bigbets', 'Education'], bars: ['program/ccv', 'Corporate Citizenship and Volunteerism'] };
+    Object.keys(CHIP_TO).forEach((m) => {
+      const c = node('a', 'u press mi__chip'); c.href = '#' + CHIP_TO[m][0]; c.setAttribute('aria-label', CHIP_TO[m][1]);
+      c.append(pic(`assets/motif-${m}.webp`)); chips.append(c);
+    });
     const go = node('a', 'u press m-cta mi__go'); go.href = '#pillars';
     go.innerHTML = '<span class="m-cta__label">Explore our pillars</span><span class="m-cta__go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#F0781E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     box.append(logo, node('div', 'mi__label', IMPACT.finale.label), chips, go);
@@ -299,6 +303,8 @@
   // A tap anywhere on a scene (not on Skip, the badge or the button) goes to the next one.
   miView.addEventListener('click', (e) => {
     if (e.target.closest('#miSkip, .mi__go')) { e.preventDefault(); endImpact(); return; }   // Skip and Explore replace this entry too
+    const chip = e.target.closest('.mi__chip');
+    if (chip) { e.preventDefault(); stopImpact(); replacing = true; location.replace(chip.getAttribute('href')); return; }   // the shape opens its pillar; Back goes Home
     if (e.target.closest('a, button')) return;
     if (miIdx >= 0) showImpact(miIdx + 1);
   });

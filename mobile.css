@@ -797,6 +797,9 @@ a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; 
 .mi__mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; }
 .mi__mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.05); transition: opacity 800ms var(--ease-out), transform 1200ms var(--ease-out); }
 .mi__scene.is-on .mi__mosaic img { opacity: 1; transform: none; }
+/* Each photo keeps its subject in view in the small tiles (weaver, painter's palette, speaker, student with tablet). */
+.mi__mosaic img:nth-child(1) { object-position: 72% 40%; } .mi__mosaic img:nth-child(2) { object-position: 55% 70%; } .mi__mosaic img:nth-child(3) { object-position: 18% 35%; } .mi__mosaic img:nth-child(4) { object-position: 88% 50%; }
+.mi__scene--mosaic .mi__media, .mi__media:has(.mi__mosaic) { height: 52%; }
 .mi__scene.is-on .mi__mosaic img:nth-child(2) { transition-delay: 300ms; } .mi__scene.is-on .mi__mosaic img:nth-child(3) { transition-delay: 600ms; } .mi__scene.is-on .mi__mosaic img:nth-child(4) { transition-delay: 900ms; }
 .mi__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 14px; font-size: 14px; font-weight: 600; color: #FFFFFF; background: linear-gradient(to top, rgba(4, 31, 63, 0.8), rgba(4, 31, 63, 0)); }
 .mi__text { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px 22px 56px; min-height: 0; }
@@ -823,9 +826,10 @@ a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; 
 .mi__scene.is-on .mi__piece--top { animation-name: m-from-top; animation-delay: 450ms; }
 .mi__scene.is-on .mi__piece--bottom { animation-name: m-from-bottom; animation-delay: 900ms; }
 .mi__chips { display: flex; gap: 10px; }
-.mi__chips span { width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 4px 14px rgba(4, 31, 63, 0.16); display: flex; align-items: center; justify-content: center; }
+.mi__chips .mi__chip { width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 4px 14px rgba(4, 31, 63, 0.16); display: flex; align-items: center; justify-content: center; }
 .mi__chips img { width: 32px; height: 32px; object-fit: contain; }
 .mi__go { align-self: stretch; margin-top: 8px; text-decoration: none; }
+.view--impact.is-finale .mi__skip { display: none; }
 .mi__badge { position: absolute; z-index: 3; top: 14px; left: 14px; width: 60px; height: 60px; margin: 0; opacity: 1; transition: opacity 300ms; }
 .view--impact.is-finale .mi__badge { opacity: 0; pointer-events: none; }
 .mi__skip { position: absolute; z-index: 3; top: 14px; right: 14px; min-height: 44px; padding: 0 18px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: var(--blue); background: rgba(255, 255, 255, 0.94); border-radius: 6px; box-shadow: 0 2px 10px rgba(4, 31, 63, 0.2); text-decoration: none; }
@@ -842,3 +846,5 @@ a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; 
   .mi__num { font-size: min(14vh, 70px) !important; } .mi__label { font-size: 18px; } .mi__text { padding: 14px 20px 40px; }
   .mi__logo { width: min(60vh, 220px); height: min(60vh, 220px); margin: -20px 0; } .mi__finale { gap: 8px; padding-bottom: 40px; } .mi__finale .mi__label { font-size: 20px; } .mi__chips { display: none; }
 }
+/* Short phones: the collage gives the text room, so nothing runs into the progress dashes. */
+@media (max-height: 700px) and (orientation: portrait) { .mi__scene--mosaic .mi__media, .mi__media:has(.mi__mosaic) { height: 40%; } }
