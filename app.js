@@ -653,7 +653,12 @@
       if (e.type === 'pointercancel') return;
       // The card pressed (cards may be moving by the time the finger lifts).
       const card = d.card;
-      if (card) { burst(PROGRAM_PAGES[+card.dataset.card], e.clientX, e.clientY); go(+card.dataset.card); }
+      if (card) {
+        const i = +card.dataset.card;
+        burst(PROGRAM_PAGES[i], e.clientX, e.clientY);
+        // A card in the middle opens its pillar (as Learn more does); a side card comes to the middle first.
+        if (i === state.idx) openPillar(PROGRAM_PAGES[i]); else go(i);
+      }
       return;
     }
     const dx = state.dragX;
