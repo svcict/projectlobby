@@ -787,15 +787,15 @@ a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; 
 
 /* ---------- 65 years of impact (phone) ---------- */
 
-.view--impact { padding: 0; gap: 0; position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #FFFFFF; cursor: pointer; }
+.view--impact { padding: 0; gap: 0; position: relative; height: 100vh; height: 100svh; height: 100dvh; min-height: 0; overflow: hidden; background: #FFFFFF; cursor: pointer; }
 .mi { position: absolute; inset: 0; }
 .mi__scene { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 600ms var(--ease-out); }
 .mi__scene.is-on { opacity: 1; pointer-events: auto; }
 .mi__media { position: relative; flex: none; height: 46%; overflow: hidden; background: var(--blue-dark); }
 .mi__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 9000ms linear; }
 .mi__scene.is-on .mi__photo { transform: scale(1.07); }
-.mi__mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; }
-.mi__mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.05); transition: opacity 800ms var(--ease-out), transform 1200ms var(--ease-out); }
+.mi__mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; overflow: hidden; }
+.mi__mosaic img { width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.05); transition: opacity 800ms var(--ease-out), transform 1200ms var(--ease-out); }
 .mi__scene.is-on .mi__mosaic img { opacity: 1; transform: none; }
 /* Each photo keeps its subject in view in the small tiles (weaver, painter's palette, speaker, student with tablet). */
 .mi__mosaic img:nth-child(1) { object-position: 72% 40%; } .mi__mosaic img:nth-child(2) { object-position: 55% 70%; } .mi__mosaic img:nth-child(3) { object-position: 18% 35%; } .mi__mosaic img:nth-child(4) { object-position: 88% 50%; }
