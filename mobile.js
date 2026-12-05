@@ -245,7 +245,8 @@
     IMPACT.scenes.forEach((sc) => {
       const scene = node('section', 'mi__scene');
       const media = node('div', 'mi__media');
-      if (sc.photos && sc.photos.length) { const m = node('div', 'mi__mosaic'); sc.photos.slice(0, 4).forEach((p) => m.append(pic(p))); media.append(m); }
+      // Each collage photo sits in its own clipped tile (Safari sizes bare images in a grid unreliably).
+      if (sc.photos && sc.photos.length) { const m = node('div', 'mi__mosaic'); sc.photos.slice(0, 4).forEach((p) => { const t = node('span', 'mi__tile'); t.append(pic(p)); m.append(t); }); media.append(m); }
       else media.append(pic(sc.photo, 'mi__photo'));
       if (sc.caption) media.append(node('div', 'mi__caption', sc.caption));
       const text = node('div', 'mi__text');
